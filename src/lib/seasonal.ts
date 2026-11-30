@@ -42,3 +42,33 @@ export function isNationalDayLive(localeCode: string, now = Date.now()): boolean
   if (process.env.SEASONAL_PREVIEW === "national-day") return true;
   return now >= NATIONAL_DAY.start && now < NATIONAL_DAY.end;
 }
+
+// ─── National Day closure notice ─────────────────────────────────────────────
+// The store is closed on 2 December 2026, so same-day delivery pauses and
+// orders ship again from 3 December. While this window is open the site shows
+// a one-per-day popup (components/ClosureNotice.tsx) and swaps the two places
+// that promise same-day delivery: the header strip and the product page's
+// "Fast delivery" line.
+//
+// Unlike the decoration above, this is checked in the visitor's browser, not
+// at page generation: a delivery promise has to switch at midnight on every
+// page, including the fully static ones, without waiting for a deploy.
+
+const CLOSURE_NOTICE = {
+  /** Manual kill switch. */
+  enabled: true,
+  // Gulf time: 1 December 12:00 AM through 2 December 11:59 PM. `end` is exclusive.
+  start: Date.parse("2026-12-01T00:00:00+04:00"),
+  end: Date.parse("2026-12-03T00:00:00+04:00"),
+};
+
+/**
+ * Whether the closure notice is showing. `NEXT_PUBLIC_SEASONAL_PREVIEW=closure`
+ * forces it on for review (it is read in the browser, hence NEXT_PUBLIC; unset
+ * everywhere by default).
+ */
+export function isClosureNoticeLive(now = Date.now()): boolean {
+  if (!CLOSURE_NOTICE.enabled) return false;
+  if (process.env.NEXT_PUBLIC_SEASONAL_PREVIEW === "closure") return true;
+  return now >= CLOSURE_NOTICE.start && now < CLOSURE_NOTICE.end;
+}

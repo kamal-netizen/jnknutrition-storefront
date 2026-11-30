@@ -15,6 +15,7 @@ import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, DEFAULT_KEYWORDS, 
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Toaster from "@/components/Toaster";
 import NationalDayBunting from "@/components/NationalDayBunting";
+import ClosureNotice from "@/components/ClosureNotice";
 import { isNationalDayLive } from "@/lib/seasonal";
 
 const geistSans = Geist({
@@ -296,6 +297,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           <FloatingSearch />
           <WhatsAppButton />
           <Toaster />
+          {/* National Day closure popup — date-gated in the browser, see lib/seasonal.ts. */}
+          <ClosureNotice />
         </LocaleProvider>
         {/*
           Shipyard first-party analytics. Relative path on purpose: the host
