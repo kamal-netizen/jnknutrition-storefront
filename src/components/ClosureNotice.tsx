@@ -1,16 +1,16 @@
 "use client";
 
 /**
- * National Day closure popup: the store is closed on 2 December 2026, so
- * same-day delivery pauses and orders ship again from 3 December. Live from
- * 1 December 12:00 AM to 2 December 11:59 PM Gulf time (lib/seasonal.ts),
+ * National Day closure popup: the store is closed on 2 and 3 December 2026, so
+ * same-day delivery pauses and orders ship again from 4 December. Live from
+ * 1 December 12:00 AM to 3 December 11:59 PM Gulf time (lib/seasonal.ts),
  * checked in the browser so it switches at midnight on every page, static ones
  * included. Mounted once in app/[lang]/layout.tsx.
  *
  * Rules:
  * - Once per visitor per Gulf day: it is marked seen as soon as it opens, so
  *   reloading or browsing on doesn't bring it back, but a visitor from 1 Dec
- *   sees it again on 2 Dec, the closure day itself.
+ *   sees it again on 2 and 3 Dec, the closure days themselves.
  * - Opens two seconds after hydration rather than with the first paint, so it
  *   doesn't interrupt the page loading or become its largest paint.
  * - On phones it is a bottom sheet capped well under half the screen, not a

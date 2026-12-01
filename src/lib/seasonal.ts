@@ -44,8 +44,8 @@ export function isNationalDayLive(localeCode: string, now = Date.now()): boolean
 }
 
 // ─── National Day closure notice ─────────────────────────────────────────────
-// The store is closed on 2 December 2026, so same-day delivery pauses and
-// orders ship again from 3 December. While this window is open the site shows
+// The store is closed on 2 and 3 December 2026 (extended by a day on 1 Dec),
+// so same-day delivery pauses and orders ship again from 4 December. While this window is open the site shows
 // a one-per-day popup (components/ClosureNotice.tsx) and swaps the two places
 // that promise same-day delivery: the header strip and the product page's
 // "Fast delivery" line.
@@ -57,9 +57,9 @@ export function isNationalDayLive(localeCode: string, now = Date.now()): boolean
 const CLOSURE_NOTICE = {
   /** Manual kill switch. */
   enabled: true,
-  // Gulf time: 1 December 12:00 AM through 2 December 11:59 PM. `end` is exclusive.
+  // Gulf time: 1 December 12:00 AM through 3 December 11:59 PM. `end` is exclusive.
   start: Date.parse("2026-12-01T00:00:00+04:00"),
-  end: Date.parse("2026-12-03T00:00:00+04:00"),
+  end: Date.parse("2026-12-04T00:00:00+04:00"),
 };
 
 /**
