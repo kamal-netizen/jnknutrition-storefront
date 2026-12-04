@@ -14,9 +14,6 @@ import { getCollections } from "@/lib/queries/collections";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, DEFAULT_KEYWORDS, BUSINESS_LOCALITY, BUSINESS_REGION, BUSINESS_COUNTRY, BUSINESS_PHONE, BUSINESS_STREET_ADDRESS, BUSINESS_POSTAL_CODE, BUSINESS_LATITUDE, BUSINESS_LONGITUDE, BUSINESS_OPENING_HOURS, HAS_LOCAL_BUSINESS_DATA, SOCIAL_PROFILE_URLS, absoluteUrl } from "@/lib/seo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Toaster from "@/components/Toaster";
-import NationalDayBunting from "@/components/NationalDayBunting";
-import ClosureNotice from "@/components/ClosureNotice";
-import { isNationalDayLive } from "@/lib/seasonal";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -289,16 +286,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         <LocaleProvider code={locale.code} dict={dict}>
           <Header collections={collections} />
-          {/* Seasonal bunting under the header — date-gated in lib/seasonal.ts. */}
-          {isNationalDayLive(locale.code) && <NationalDayBunting />}
           <main className="flex-1">{children}</main>
           <Footer dict={dict} />
           <BottomNav />
           <FloatingSearch />
           <WhatsAppButton />
           <Toaster />
-          {/* National Day closure popup — date-gated in the browser, see lib/seasonal.ts. */}
-          <ClosureNotice />
         </LocaleProvider>
         {/*
           Shipyard first-party analytics. Relative path on purpose: the host

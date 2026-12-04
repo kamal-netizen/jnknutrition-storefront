@@ -32,7 +32,6 @@ import CartDrawer from "@/components/CartDrawer";
 import DesktopNav from "@/components/MegaMenu";
 import LanguageToggle from "@/components/LanguageToggle";
 import { useDict, useLocalizePath, useNavLabel } from "@/lib/locale-context";
-import { useClosureNoticeLive } from "@/lib/use-closure-notice";
 import {
   GOAL_CARDS,
   CATEGORY_GROUPS,
@@ -49,25 +48,16 @@ const PLAY_STORE_URL =
 
 type HeaderDict = ReturnType<typeof useDict>["header"];
 
-function buildAnnouncements(t: HeaderDict, closed: boolean): React.ReactNode[] {
+function buildAnnouncements(t: HeaderDict): React.ReactNode[] {
   return [
     <>
       {t.freeShipping}{" "}
       <span className="font-bold text-[#F9D20F]">AED 149</span>
     </>,
-    // While the National Day closure notice is on, the same-day promise is
-    // replaced rather than removed, so the rotation count stays fixed.
-    closed ? (
-      <>
-        <span className="font-bold text-[#F9D20F]">{t.closedOn}</span>{" "}
-        {t.shippingResumes}
-      </>
-    ) : (
-      <>
-        <span className="font-bold text-[#F9D20F]">{t.sameDayDelivery}</span>{" "}
-        {t.inDubai}
-      </>
-    ),
+    <>
+      <span className="font-bold text-[#F9D20F]">{t.sameDayDelivery}</span>{" "}
+      {t.inDubai}
+    </>,
     <>
       <span className="font-bold text-[#F9D20F]">{t.authentic}</span>{" "}
       {t.uaeStock}
@@ -148,7 +138,7 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t, useClosureNoticeLive());
+  const ANNOUNCEMENTS = buildAnnouncements(t);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {

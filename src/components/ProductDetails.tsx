@@ -15,7 +15,6 @@ import type {
   ProductVariant,
 } from "@/lib/queries/products";
 import { useDict, useLocale } from "@/lib/locale-context";
-import { useClosureNoticeLive } from "@/lib/use-closure-notice";
 import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
 import StickyAddToCart from "@/components/StickyAddToCart";
@@ -33,8 +32,6 @@ export default function ProductDetails({ product, recommendations, descriptionHt
   const locale = useLocale();
   const c = dict.common;
   const t = dict.product;
-  // National Day closure: swap the same-day promise (lib/seasonal.ts).
-  const closed = useClosureNoticeLive();
   const images = product.images.edges.map((e) => e.node);
   const [activeIndex, setActiveIndex] = useState(0);
   const [activeVariantImageUrl, setActiveVariantImageUrl] = useState<string | null>(null);
@@ -172,10 +169,8 @@ export default function ProductDetails({ product, recommendations, descriptionHt
               </summary>
               <div className="mt-4 space-y-3 text-sm text-[#55637A]">
                 <p>
-                  <span className="font-bold text-[#0B0F14]">
-                    {closed ? t.closureLabel : t.fastDelivery}
-                  </span>{" "}
-                  {closed ? t.closureBody : t.fastDeliveryBody}
+                  <span className="font-bold text-[#0B0F14]">{t.fastDelivery}</span>{" "}
+                  {t.fastDeliveryBody}
                 </p>
                 <p>
                   <span className="font-bold text-[#0B0F14]">{t.freeShippingLabel}</span>{" "}
