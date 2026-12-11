@@ -7,7 +7,7 @@ import type { FacetValue } from "@/components/ProductFilters";
 import type { LoadMoreResult } from "@/components/PaginatedProductGrid";
 import {
   parseProductFilters,
-  hasAnyActiveFilter,
+  isDefaultView,
   type ActiveFilters,
 } from "@/lib/product-filters";
 import type { ProductCardData } from "@/lib/queries/products";
@@ -55,7 +55,7 @@ export default function ProductsBrowserClient({
     () => parseProductFilters(Object.fromEntries(searchParams.entries())),
     [searchParams]
   );
-  const isDefault = !hasAnyActiveFilter(filters);
+  const isDefault = isDefaultView(filters);
   const filterKey = JSON.stringify(filters);
 
   const [fetched, setFetched] = useState<FetchedPage | null>(null);

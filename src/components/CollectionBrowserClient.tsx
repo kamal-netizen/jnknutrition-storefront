@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import CollectionBrowserView from "@/components/CollectionBrowserView";
 import type { FacetValue } from "@/components/ProductFilters";
-import { parseProductFilters, hasAnyActiveFilter, type ActiveFilters } from "@/lib/product-filters";
+import { parseProductFilters, isDefaultView, type ActiveFilters } from "@/lib/product-filters";
 import type { ProductCardData } from "@/lib/queries/products";
 import { loadMoreCollection, getFilteredCollectionView } from "@/app/[lang]/collections/[handle]/actions";
 
@@ -65,7 +65,7 @@ export default function CollectionBrowserClient({
   );
   // discountOnly collections render no filter sidebar, so their URL never
   // carries filter params — always treat them as "default".
-  const isDefault = discountOnly || !hasAnyActiveFilter(filters);
+  const isDefault = discountOnly || isDefaultView(filters);
   const filterKey = JSON.stringify(filters);
 
   const [fetched, setFetched] = useState<FetchedView | null>(null);

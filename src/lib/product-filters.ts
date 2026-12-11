@@ -142,6 +142,16 @@ export function hasAnyActiveFilter(f: ActiveFilters): boolean {
   );
 }
 
+/**
+ * True when the URL asks for exactly what the page was rendered with: no
+ * filters and no chosen sort. The browser clients only refetch when this is
+ * false, so a sort on its own (`?sort=newest`) must count, unlike
+ * hasAnyActiveFilter, which drives the "clear filters" row and ignores sort.
+ */
+export function isDefaultView(f: ActiveFilters): boolean {
+  return !hasAnyActiveFilter(f) && !f.sortId;
+}
+
 // ─── Shopify query translation (top-level `products` connection) ─────────────
 
 function escapeValue(value: string): string {
