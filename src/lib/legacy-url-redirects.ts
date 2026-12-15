@@ -21,6 +21,10 @@
 // the visitor than a 404, and Google reads it as a soft 404 anyway, so where
 // the match was ambiguous this list points at a shelf on purpose.
 //
+// 15 Dec 2026: four of these products were relisted under their old handles
+// (Rage Stim, Jetfuel Diuretic, Nitraflex Deep Wood, 3-AD), so their redirects
+// were removed. Before redirecting a handle, check it is not live again.
+//
 // Arabic handles are percent-encoded because a redirect `source` is matched
 // against the raw request path, not a decoded one.
 //
@@ -66,8 +70,6 @@ export const LEGACY_URL_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
   ["/products/muscletech-hydroxycut%C2%AE-hardcore-super-elite-100-veg-capsules", "/products/muscletech-hydroxycut-hardcore-super-elite-100-veg-capsules-2"],
   //   19 clicks ·  521 impr · reviewed by hand
   ["/products/muscletech-muscle-builder-pm-90-capsules", "/collections/muscletech"],
-  //   16 clicks ·  978 impr
-  ["/products/enhanced-3-ad-dehydroandrosterol-75mg-best-prohormone", "/collections/enhanced"],
   //   16 clicks ·  726 impr
   ["/products/muscletech-test-hd-thermo-90-capsules-thermogenic-testosterone-booster", "/collections/muscletech"],
   //   16 clicks ·  245 impr
@@ -102,8 +104,6 @@ export const LEGACY_URL_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
   ["/products/muscletech-nitro-tech-whey-protein-10-lbs-bag-whey-protein", "/products/muscletech-nitro-tech-30-gram-protein-2-2-lbs-whey-protein-with-creatine"],
   //    7 clicks ·  377 impr
   ["/products/gaspari-aminomax-8000-350-tablets", "/products/gaspari-nutrition-aminomax-8000-325-tablets"],
-  //    7 clicks ·  292 impr
-  ["/products/gat-sports-nitraflex-deep-wood-testosterone-booster", "/collections/gat-sport"],
   //    7 clicks ·  195 impr
   ["/products/muscletech-3-in-1-testosterone-booster-100-capsules", "/products/muscletech-alphatest-atp-testosterone-booster"],
   //    6 clicks ·  495 impr
@@ -140,8 +140,6 @@ export const LEGACY_URL_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
   ["/products/dymatize-iso-100-hydrolyzed-protein-powder-1-6lbs", "/products/dymatize-iso-100-hydrolyzed-protein-powder-100-whey-protein-isolate"],
   //    4 clicks ·  160 impr
   ["/products/musclemeds-carnivor-shred-fat-burning-beef-protein", "/products/musclemeds-carnivor-shred-fat-burning-beef-protein-2-lbs"],
-  //    4 clicks ·  126 impr
-  ["/products/gat-sport-jetfuel-diuretic-90-oil-infused-capsules", "/products/gat-sport-jetfuel-superburn-120-oil-infused-capsules"],
   //    4 clicks ·   91 impr
   ["/products/dynamik-prey-mass-6lbs-mass-gainer", "/products/dynamik-prey-mass-6lbs-mass-gainer-chocolate-cheese-cake"],
   //    4 clicks ·   49 impr · reviewed by hand
@@ -316,8 +314,6 @@ export const LEGACY_URL_REDIRECTS: ReadonlyArray<readonly [string, string]> = [
   ["/products/gat-sport-jetfuel-pyro-120-capsules", "/products/gat-sport-jetfuel-pyro-120-oil-infused-capsules"],
   //    1 clicks ·   76 impr
   ["/products/jnx-sports-the-ripper-30-servings", "/products/jnx-sports-the-ripper-30-servings-pre-workout-with-fat-burner"],
-  //    1 clicks ·   74 impr
-  ["/products/enhanced-ramys-rage-stim-reloaded-pre-workout-30-servings", "/collections/enhanced"],
   //    1 clicks ·   74 impr
   ["/products/optimum-nutrition-pro-gainer-high-protein-weight-gainer", "/collections/optimum-nutrition"],
   //    1 clicks ·   73 impr
