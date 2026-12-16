@@ -16,6 +16,7 @@ import SectionHeading from "@/components/home/SectionHeading";
 import ShelfSection, { type ShelfScene } from "@/components/home/ShelfSection";
 import UAEFlagBanner from "@/components/home/UAEFlagBanner";
 import DealsBanner from "@/components/home/DealsBanner";
+import { festiveAct } from "@/lib/seasonal";
 import { notAdHidden } from "@/lib/ad-landing";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, DEFAULT_KEYWORDS } from "@/lib/seo";
@@ -156,6 +157,9 @@ export default async function Home({ params }: PageProps) {
   const muscleRulzProducts = nodes(muscleRulz?.products);
   const proscienceNutraProducts = nodes(proscienceNutra?.products);
 
+  // Festive hero slide (lib/seasonal.ts): null outside the window.
+  const festive = festiveAct(locale.code);
+
   return (
     <div className="flex flex-col">
       {/* Source order is the phone order; `md:-order-1` lifts the blocks that
@@ -166,9 +170,11 @@ export default async function Home({ params }: PageProps) {
           ~80 KB later on top of them, pushing the whole first screen down (PSI
           mobile CLS 0.798). */}
 
-      {/* Hero — carousel on desktop, hidden on mobile (category grid takes over). */}
+      {/* Hero — carousel on desktop, hidden on mobile (category grid takes over).
+          The festive slide leads it while the festive window is open, on both
+          locales: it has its own Arabic artwork. */}
       <div className="hidden md:block md:-order-1">
-        <HeroBanner />
+        <HeroBanner festive={festive} />
       </div>
 
       {/* ─── Shop your goal ───────────────────────────────────── */}

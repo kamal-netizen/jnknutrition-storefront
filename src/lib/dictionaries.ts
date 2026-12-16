@@ -64,6 +64,8 @@ const en = {
     heroTitle: "Supplement Store in Dubai & UAE",
     heroBody:
       "JNK Nutrition is the UAE's official distributor of 100% genuine sports supplements — whey protein, pre-workout, creatine and more, with fast UAE-wide delivery and cash on delivery.",
+    heroAltFestive: "Festive gift guide — let it snow in Dubai. Same-day delivery in Dubai",
+    heroAltNewYear: "Happy New Year 2027 — new year, new PR. Free delivery over AED 149",
     heroAltBestSellers: "Best sellers — what the UAE is training on. 100% genuine, same-day delivery in Dubai",
     heroAltCoreChamps: "Core Champs — built for champs. Protein, mass and shred",
     heroAltCreatine: "Creatine monohydrate — strength starts here, from AED 50",
@@ -411,6 +413,28 @@ const en = {
       sale: "SALE",
     } as Record<string, string>,
   },
+  // Christmas and New Year 2026 decoration (lib/seasonal.ts). English names
+  // Christmas; Arabic names the festive season and the new year instead, at the
+  // owner's request. Decoration only: none of this offers a discount.
+  festive: {
+    announceChristmas: "Let it snow in Dubai · shop the festive gift guide",
+    announceNewYear: "Happy New Year 2027 · start the year strong",
+    giftGuideBreadcrumb: "Gift Guide",
+    giftGuideTitle: "The Gift Guide",
+    newYearGuideTitle: "Start 2027 strong",
+    metaTitle: "Gift Guide — Fitness & Supplement Gifts in Dubai",
+    metaDescription:
+      "Gift ideas for everyone who trains: whey protein, creatine, pre-workout, wellness and gym accessories. 100% genuine, same-day delivery in Dubai.",
+    lanes: {
+      lifter: "For the lifter",
+      strength: "For strength",
+      early: "For early sessions",
+      wellness: "For staying well",
+      plant: "Plant-based",
+      under100: "Under AED 100",
+      fillers: "Stocking fillers",
+    },
+  },
 };
 
 export type Dictionary = typeof en;
@@ -469,6 +493,8 @@ const ar: Dictionary = {
     heroTitle: "متجر مكملات غذائية في دبي والإمارات",
     heroBody:
       "JNK Nutrition هو الموزّع الرسمي في الإمارات للمكملات الرياضية الأصلية 100% — واي بروتين، ما قبل التمرين، كرياتين والمزيد، مع توصيل سريع لكل الإمارات والدفع عند الاستلام.",
+    heroAltFestive: "دليل هدايا موسم الأعياد — ثلج في دبي. توصيل في نفس اليوم داخل دبي",
+    heroAltNewYear: "عام جديد سعيد 2027 — عام جديد، إنجاز جديد. توصيل مجاني للطلبات فوق 149 درهمًا",
     heroAltBestSellers: "الأكثر مبيعًا — الأكثر طلبًا في الإمارات. أصلي 100%، توصيل في نفس اليوم داخل دبي",
     heroAltCoreChamps: "Core Champs — صنع للأبطال. بروتين، زيادة الوزن، تنشيف",
     heroAltCreatine: "كرياتين مونوهيدرات — القوة تبدأ من هنا، ابتداءً من 50 درهم",
@@ -805,6 +831,25 @@ const ar: Dictionary = {
       bestseller: "الأكثر مبيعًا",
       hot: "رائج",
       sale: "تخفيض",
+    },
+  },
+  festive: {
+    announceChristmas: "موسم الأعياد · تسوّق دليل الهدايا",
+    announceNewYear: "عام جديد سعيد 2027 · ابدأ العام بقوة",
+    giftGuideBreadcrumb: "دليل الهدايا",
+    giftGuideTitle: "دليل هدايا موسم الأعياد",
+    newYearGuideTitle: "ابدأ 2027 بقوة",
+    metaTitle: "دليل الهدايا — هدايا اللياقة والمكملات في دبي",
+    metaDescription:
+      "أفكار هدايا لكل من يتمرّن: بروتين واي، كرياتين، بري-وركاوت، منتجات العافية وإكسسوارات الجيم. أصلية 100% مع توصيل في نفس اليوم داخل دبي.",
+    lanes: {
+      lifter: "لعشّاق الحديد",
+      strength: "للقوة",
+      early: "لتمارين الصباح الباكر",
+      wellness: "للصحة والعافية",
+      plant: "بروتين نباتي",
+      under100: "أقل من 100 درهم",
+      fillers: "هدايا صغيرة",
     },
   },
 };

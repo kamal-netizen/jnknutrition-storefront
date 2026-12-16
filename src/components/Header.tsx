@@ -41,6 +41,7 @@ import {
   collectionHref,
 } from "@/lib/nav";
 import type { Collection } from "@/lib/queries/collections";
+import { SANTA_HAT, type FestiveAct } from "@/lib/seasonal";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/jnk-nutrition/id6743687638";
 const PLAY_STORE_URL =
@@ -48,8 +49,23 @@ const PLAY_STORE_URL =
 
 type HeaderDict = ReturnType<typeof useDict>["header"];
 
-function buildAnnouncements(t: HeaderDict): React.ReactNode[] {
+type FestiveDict = ReturnType<typeof useDict>["festive"];
+
+function buildAnnouncements(
+  t: HeaderDict,
+  festive: FestiveAct | null,
+  f: FestiveDict
+): React.ReactNode[] {
   return [
+    // The festive line leads the rotation while the window is open
+    // (lib/seasonal.ts). The count is fixed for a given page, as below.
+    ...(festive
+      ? [
+          <span key="festive" className="font-bold text-[#F9D20F]">
+            {festive === "christmas" ? f.announceChristmas : f.announceNewYear}
+          </span>,
+        ]
+      : []),
     <>
       {t.freeShipping}{" "}
       <span className="font-bold text-[#F9D20F]">AED 149</span>
@@ -125,8 +141,14 @@ const MOBILE_SECTIONS = [
 
 export default function Header({
   collections = [],
+  festive = null,
+  santaHat = false,
 }: {
   collections?: Collection[];
+  /** The festive act, from lib/seasonal.ts in the layout: null outside the window. */
+  festive?: FestiveAct | null;
+  /** Put the Santa hat on the logo (lib/seasonal.ts SANTA_HAT; the layout decides when). */
+  santaHat?: boolean;
 }) {
   const cartCount = useCartCount();
   const { openCart } = useCartStore();
@@ -138,7 +160,7 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t);
+  const ANNOUNCEMENTS = buildAnnouncements(t, festive, dict.festive);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {
@@ -498,14 +520,35 @@ export default function Header({
               className="absolute left-1/2 -translate-x-1/2 md:static md:translate-x-0 md:me-10 flex items-center"
               aria-label="JNK Nutrition home"
             >
-              <Image
-                src="/logo.svg"
-                alt="JNK Nutrition"
-                width={110}
-                height={60}
-                priority
-                className="h-9 w-auto"
-              />
+              <span className="relative block">
+                <Image
+                  src="/logo.svg"
+                  alt="JNK Nutrition"
+                  width={110}
+                  height={60}
+                  priority
+                  className="h-9 w-auto"
+                />
+                {santaHat && (
+                  // Worn on the "J": the brim covers the top of its stem and
+                  // the pompom hangs toward the N. Placed in px against the
+                  // 36px-tall logo; the hat's top stays inside the header.
+                  // Plain <img>: a 3 KB file needs no loader, and lazy keeps
+                  // React from preloading it ahead of the page's own images.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={SANTA_HAT}
+                    alt=""
+                    aria-hidden="true"
+                    width={72}
+                    height={58}
+                    loading="lazy"
+                    decoding="async"
+                    draggable={false}
+                    className="pointer-events-none absolute left-[6px] top-[-13px] w-6 h-auto rotate-[8deg] origin-[40%_100%]"
+                  />
+                )}
+              </span>
             </Link>
 
             {/* Desktop nav */}

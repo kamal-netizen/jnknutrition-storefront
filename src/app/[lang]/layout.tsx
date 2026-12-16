@@ -14,6 +14,9 @@ import { getCollections } from "@/lib/queries/collections";
 import { SITE_URL, SITE_NAME, SITE_DESCRIPTION, SITE_TAGLINE, DEFAULT_KEYWORDS, BUSINESS_LOCALITY, BUSINESS_REGION, BUSINESS_COUNTRY, BUSINESS_PHONE, BUSINESS_STREET_ADDRESS, BUSINESS_POSTAL_CODE, BUSINESS_LATITUDE, BUSINESS_LONGITUDE, BUSINESS_OPENING_HOURS, HAS_LOCAL_BUSINESS_DATA, SOCIAL_PROFILE_URLS, absoluteUrl } from "@/lib/seo";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import Toaster from "@/components/Toaster";
+import FestiveLights from "@/components/FestiveLights";
+import Snowfall from "@/components/Snowfall";
+import { festiveAct } from "@/lib/seasonal";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -131,6 +134,7 @@ export default async function RootLayout({
   const shopLang = locale.isDefault ? undefined : locale.shopifyLanguage;
   const collections = await getCollections(20, shopLang);
   const dict = getDictionary(locale);
+  const festive = festiveAct(locale.code);
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -285,7 +289,17 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <LocaleProvider code={locale.code} dict={dict}>
-          <Header collections={collections} />
+          <Header
+            collections={collections}
+            festive={festive}
+            // Santa hat on the logo: Christmas act, English site only (SANTA_HAT).
+            santaHat={festive === "christmas" && locale.dir === "ltr"}
+          />
+          {/* Fairy lights under the header — date-gated in lib/seasonal.ts. */}
+          {festive && <FestiveLights />}
+          {/* Snow over every page, same window. After the header in the page,
+              so it falls in front of the sticky header (see Snowfall). */}
+          {festive && <Snowfall />}
           <main className="flex-1">{children}</main>
           <Footer dict={dict} />
           <BottomNav />

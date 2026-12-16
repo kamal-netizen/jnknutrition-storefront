@@ -5,13 +5,19 @@ import Image from "next/image";
 import Link from "@/components/LocaleLink";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useDict, useLocale } from "@/lib/locale-context";
+import { FESTIVE_HERO, GIFT_GUIDE_PATH, type FestiveAct } from "@/lib/seasonal";
 
 type Banner = {
   src: string;
   /** Locale-specific artwork, keyed by locale code. Falls back to `src`. */
   srcByLocale?: Record<string, string>;
   /** Alt text from the dictionaries: it repeats the artwork's own words. */
-  altKey: "heroAltBestSellers" | "heroAltCoreChamps" | "heroAltCreatine";
+  altKey:
+    | "heroAltFestive"
+    | "heroAltNewYear"
+    | "heroAltBestSellers"
+    | "heroAltCoreChamps"
+    | "heroAltCreatine";
   href: string;
 };
 
@@ -19,6 +25,25 @@ type Banner = {
 // headline and CTA, supplied in both English and Arabic. The `en` art is the
 // default `src`; the Arabic typeset version is served on /ar via `srcByLocale`.
 // File names carry no spaces: see localSrc() in lib/shopify-image-loader.ts.
+
+/**
+ * Leads the carousel while lib/seasonal.ts says the festive window is open:
+ * one slide per act. Both link to the gift guide, which follows the act too.
+ */
+const FESTIVE_BANNERS: Record<FestiveAct, Banner> = {
+  christmas: {
+    src: FESTIVE_HERO.christmas.en,
+    srcByLocale: { ar: FESTIVE_HERO.christmas.ar },
+    altKey: "heroAltFestive",
+    href: GIFT_GUIDE_PATH,
+  },
+  "new-year": {
+    src: FESTIVE_HERO["new-year"].en,
+    srcByLocale: { ar: FESTIVE_HERO["new-year"].ar },
+    altKey: "heroAltNewYear",
+    href: GIFT_GUIDE_PATH,
+  },
+};
 
 const BANNERS: Banner[] = [
   {
@@ -43,10 +68,15 @@ const BANNERS: Banner[] = [
 
 const INTERVAL = 5000;
 
-export default function HeroBanner() {
+type Props = {
+  /** The festive act, decided on the server from the date: null outside the window. */
+  festive?: FestiveAct | null;
+};
+
+export default function HeroBanner({ festive = null }: Props) {
   const t = useDict().home;
   const locale = useLocale();
-  const banners = BANNERS;
+  const banners = festive ? [FESTIVE_BANNERS[festive], ...BANNERS] : BANNERS;
   const count = banners.length;
   const [index, setIndex] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
