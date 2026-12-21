@@ -7,6 +7,7 @@ import {
   getProductRating,
   getCanonicalOverride,
 } from "@/lib/queries/products";
+import { variantMedia } from "@/lib/flavours";
 import ProductDetails from "@/components/ProductDetails";
 import {
   absoluteUrl,
@@ -89,7 +90,12 @@ export default async function ProductPage({ params }: Props) {
 
   if (!product) notFound();
 
-  const recommendations = await getProductRecommendations(product.id, language);
+  const [recommendations, source] = await Promise.all([
+    getProductRecommendations(product.id, language),
+    // Flavours are recognised by their English names, which /ar translates.
+    locale.isDefault ? product : getProduct(handle),
+  ]);
+  const media = variantMedia(product, source ?? product);
   const images = product.images.edges.map((e) => e.node);
 
   const productUrl = absoluteUrl(localizePath(`/products/${product.handle}`, locale));
@@ -105,7 +111,7 @@ export default async function ProductPage({ params }: Props) {
     "@type": "Product",
     name: product.title,
     description: product.description,
-    image: images.map((i) => i.url),
+    image: images.slice(0, 10).map((i) => i.url),
     url: productUrl,
     // The merchant's SKU, not the Shopify variant GID this used to emit — a
     // GID identifies the product to Shopify and to nobody else.
@@ -199,6 +205,7 @@ export default async function ProductPage({ params }: Props) {
       />
       <ProductDetails
         product={product}
+        media={media}
         recommendations={recommendations}
         descriptionHtml={product.descriptionHtml}
       />

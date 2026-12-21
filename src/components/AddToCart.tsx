@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ShoppingBag, Check } from "lucide-react";
+import type { VariantMedia } from "@/lib/flavours";
 import type { Product, ProductVariant } from "@/lib/queries/products";
 import { useCartStore } from "@/lib/store/cart";
 import { useDict } from "@/lib/locale-context";
@@ -11,10 +12,11 @@ import TamaraWidget from "@/components/TamaraWidget";
 
 type Props = {
   product: Product;
+  media: Record<string, VariantMedia>;
   onVariantChange?: (variant: ProductVariant) => void;
 };
 
-export default function AddToCart({ product, onVariantChange }: Props) {
+export default function AddToCart({ product, media, onVariantChange }: Props) {
   const variants = product.variants.edges.map((e) => e.node);
   const { addLine, isLoading } = useCartStore();
   const dict = useDict();
@@ -96,18 +98,43 @@ export default function AddToCart({ product, onVariantChange }: Props) {
           <div className="flex flex-wrap gap-2">
             {variants.map((variant) => {
               const active = variant.id === selectedVariant.id;
+              const icons = media[variant.id]?.icons ?? [];
               return (
                 <button
                   key={variant.id}
                   onClick={() => selectVariant(variant)}
-                  disabled={!variant.availableForSale}
-                  className={`px-4 py-2 rounded border text-sm font-medium transition-colors ${
+                  // A sold-out flavour stays selectable: its photos are only
+                  // shown while it is chosen, and Add to Cart blocks the sale.
+                  aria-pressed={active}
+                  className={`inline-flex items-center gap-2 py-2 rounded border text-sm font-medium text-start transition-colors ${
+                    icons.length > 0 ? "ps-2 pe-4" : "px-4"
+                  } ${
                     active
                       ? "bg-[#F9D20F] text-[#0B0F14] border-[#F9D20F]"
                       : "bg-white text-[#0B0F14] border-[#E2E8F0] hover:border-[#F9D20F]"
-                  } disabled:opacity-40 disabled:line-through disabled:cursor-not-allowed`}
+                  } ${variant.availableForSale ? "" : "opacity-40 line-through"}`}
                 >
+                  {icons.length > 0 && (
+                    // White behind the art, so a banana still shows on the
+                    // selected button's yellow.
+                    <span className="flex shrink-0 items-center gap-0.5 rounded-full bg-white p-0.5">
+                      {icons.map((icon) => (
+                        // eslint-disable-next-line @next/next/no-img-element -- 1 KB SVG, nothing to resize
+                        <img
+                          key={icon}
+                          src={`/flavours/${icon}.svg`}
+                          alt=""
+                          width={24}
+                          height={24}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-6 h-6"
+                        />
+                      ))}
+                    </span>
+                  )}
                   {variant.title}
+                  {!variant.availableForSale && <span className="sr-only">({c.soldOut})</span>}
                 </button>
               );
             })}

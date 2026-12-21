@@ -1,26 +1,16 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
 import type { ProductImage } from "@/lib/queries/products";
 
 type Props = {
   images: ProductImage[];
   title: string;
-  activeIndex?: number;
-  activeImageUrl?: string | null;
-  onActiveChange?: (i: number) => void;
+  active: number;
+  onActiveChange: (i: number) => void;
 };
 
-export default function ProductGallery({ images, title, activeIndex: controlledIndex, activeImageUrl, onActiveChange }: Props) {
-  const [internalIndex, setInternalIndex] = useState(0);
-  const active = controlledIndex ?? internalIndex;
-
-  function setActive(i: number) {
-    setInternalIndex(i);
-    onActiveChange?.(i);
-  }
-
+export default function ProductGallery({ images, title, active, onActiveChange }: Props) {
   if (images.length === 0) {
     return (
       <div className="aspect-square rounded-lg bg-[#F5F7FA] border border-[#E2E8F0] flex items-center justify-center">
@@ -29,10 +19,7 @@ export default function ProductGallery({ images, title, activeIndex: controlledI
     );
   }
 
-  const baseImage = images[active] ?? images[0];
-  const activeImage = activeImageUrl
-    ? { url: activeImageUrl, altText: baseImage.altText }
-    : baseImage;
+  const activeImage = images[active] ?? images[0];
 
   return (
     <div className="space-y-4">
@@ -54,7 +41,7 @@ export default function ProductGallery({ images, title, activeIndex: controlledI
           {images.map((image, i) => (
             <button
               key={image.url}
-              onClick={() => setActive(i)}
+              onClick={() => onActiveChange(i)}
               className={`relative aspect-square rounded-lg overflow-hidden border transition-colors ${
                 i === active
                   ? "border-[#F9D20F] ring-2 ring-[#F9D20F]/30"

@@ -19,45 +19,37 @@ import ProductGallery from "@/components/ProductGallery";
 import AddToCart from "@/components/AddToCart";
 import StickyAddToCart from "@/components/StickyAddToCart";
 import ProductCard from "@/components/ProductCard";
+import type { VariantMedia } from "@/lib/flavours";
 import { PRODUCT_FAQ } from "@/lib/product-faq";
 
 type Props = {
   product: Product;
+  media: Record<string, VariantMedia>;
   recommendations: ProductCardData[];
   descriptionHtml: string;
 };
 
-export default function ProductDetails({ product, recommendations, descriptionHtml }: Props) {
+export default function ProductDetails({ product, media, recommendations, descriptionHtml }: Props) {
   const dict = useDict();
   const locale = useLocale();
   const c = dict.common;
   const t = dict.product;
-  const images = product.images.edges.map((e) => e.node);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [activeVariantImageUrl, setActiveVariantImageUrl] = useState<string | null>(null);
-
   const variants = product.variants.edges.map((e) => e.node);
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
     variants.find((v) => v.availableForSale) ?? variants[0]
   );
+  const [activeIndex, setActiveIndex] = useState(0);
   const buyBoxRef = useRef<HTMLDivElement>(null);
 
   function handleVariantChange(variant: ProductVariant) {
     setSelectedVariant(variant);
-    if (!variant.image) {
-      setActiveVariantImageUrl(null);
-      setActiveIndex(0);
-      return;
-    }
-    const variantBase = variant.image.url.split('?')[0];
-    const idx = images.findIndex((img) => img.url.split('?')[0] === variantBase);
-    if (idx !== -1) {
-      setActiveVariantImageUrl(null);
-      setActiveIndex(idx);
-    } else {
-      setActiveVariantImageUrl(variant.image.url);
-    }
+    // Each flavour's gallery leads with its own front shot.
+    setActiveIndex(0);
   }
+
+  const images =
+    (selectedVariant && media[selectedVariant.id]?.images) ??
+    product.images.edges.map((e) => e.node);
 
   return (
     <>
@@ -92,9 +84,8 @@ export default function ProductDetails({ product, recommendations, descriptionHt
         <ProductGallery
           images={images}
           title={product.title}
-          activeIndex={activeIndex}
-          activeImageUrl={activeVariantImageUrl}
-          onActiveChange={(i) => { setActiveVariantImageUrl(null); setActiveIndex(i); }}
+          active={activeIndex}
+          onActiveChange={setActiveIndex}
         />
 
         {/* Details */}
@@ -109,7 +100,7 @@ export default function ProductDetails({ product, recommendations, descriptionHt
           </h1>
 
           <div ref={buyBoxRef} className="mt-6">
-            <AddToCart product={product} onVariantChange={handleVariantChange} />
+            <AddToCart product={product} media={media} onVariantChange={handleVariantChange} />
           </div>
 
           {/* Trust / benefit strip */}

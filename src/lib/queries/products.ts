@@ -196,7 +196,7 @@ const PRODUCT_FRAGMENT = `
       minVariantPrice { amount currencyCode }
       maxVariantPrice { amount currencyCode }
     }
-    images(first: 10) {
+    images(first: 60) {
       edges {
         node { url altText width height }
       }
