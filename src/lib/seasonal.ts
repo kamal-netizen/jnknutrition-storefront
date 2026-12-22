@@ -43,8 +43,8 @@ export type FestiveAct = "christmas" | "new-year";
  * labels were redrawn and wrong. It is now composited: ChatGPT painted only an
  * empty, text-free snowy-dune plate, and the real Shopify packshots (in-stock
  * flavours) and the type are set in code (banner-work/2026-12/hero2/build.py).
- * The New Year art is still a whole ChatGPT render
- * (banner-work/2026-12/prompts/ny-hero*.md).
+ * New Year v2 (22 Dec): the same route, a ChatGPT gym plate with fireworks in the
+ * window and the real packshots (banner-work/2026-12/hero2/build_ny.py).
  *
  * /banners is cached immutable for a year (next.config.ts): new art needs a
  * new file name.
@@ -55,8 +55,8 @@ export const FESTIVE_HERO: Record<FestiveAct, { en: string; ar: string }> = {
     ar: "/banners/2026-12/festive-v2-ar-1920x640.webp",
   },
   "new-year": {
-    en: "/banners/2026-12/new-year-en-1920x640.webp",
-    ar: "/banners/2026-12/new-year-ar-1920x640.webp",
+    en: "/banners/2026-12/new-year-v2-en-1920x640.webp",
+    ar: "/banners/2026-12/new-year-v2-ar-1920x640.webp",
   },
 };
 
