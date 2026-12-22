@@ -36,14 +36,23 @@ const FESTIVE = {
 export type FestiveAct = "christmas" | "new-year";
 
 /**
- * Each act's hero artwork, 1920 x 640 (3:1), rendered whole by ChatGPT
- * (banner-work/2026-12/prompts/*-hero*.md): it leads the homepage carousel and
+ * Each act's hero artwork, 1920 x 640 (3:1): it leads the homepage carousel and
  * heads the gift guide. The Arabic files carry their own Arabic text.
+ *
+ * Christmas v2 (22 Dec): the first art was a whole ChatGPT render whose product
+ * labels were redrawn and wrong. It is now composited: ChatGPT painted only an
+ * empty, text-free snowy-dune plate, and the real Shopify packshots (in-stock
+ * flavours) and the type are set in code (banner-work/2026-12/hero2/build.py).
+ * The New Year art is still a whole ChatGPT render
+ * (banner-work/2026-12/prompts/ny-hero*.md).
+ *
+ * /banners is cached immutable for a year (next.config.ts): new art needs a
+ * new file name.
  */
 export const FESTIVE_HERO: Record<FestiveAct, { en: string; ar: string }> = {
   christmas: {
-    en: "/banners/2026-12/festive-en-1920x640.webp",
-    ar: "/banners/2026-12/festive-ar-1920x640.webp",
+    en: "/banners/2026-12/festive-v2-en-1920x640.webp",
+    ar: "/banners/2026-12/festive-v2-ar-1920x640.webp",
   },
   "new-year": {
     en: "/banners/2026-12/new-year-en-1920x640.webp",
