@@ -169,6 +169,25 @@ const nextConfig: NextConfig = {
           permanent: true,
         },
       ]),
+      // ─── Duplicate policy pages ──────────────────────────────────────────
+      // Shopify holds each policy twice: the store policy served at
+      // /policies/<handle>, which checkout and the footer use, and an older CMS
+      // page that pages/[handle] would also serve. The CMS copies went stale —
+      // the shipping one still quoted free delivery over AED 100 and a AED 10
+      // fee in December 2026 — so only the store policy is served.
+      ...[
+        ["shipping-policy", "shipping-policy"],
+        ["return-policy", "refund-policy"],
+        ["privacy-policy", "privacy-policy"],
+        ["terms-of-service", "terms-of-service"],
+      ].flatMap(([page, policy]) => [
+        { source: `/pages/${page}`, destination: `/policies/${policy}`, permanent: true },
+        {
+          source: `/ar/pages/${page}`,
+          destination: `/ar/policies/${policy}`,
+          permanent: true,
+        },
+      ]),
       // ─── Dead product and collection handles ─────────────────────────────
       // Renamed or delisted in Shopify, still ranked in Google, all 404 until
       // now — see src/lib/legacy-url-redirects.ts for how the list was built

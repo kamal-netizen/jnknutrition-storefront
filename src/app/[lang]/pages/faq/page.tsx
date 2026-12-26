@@ -29,7 +29,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "What payment methods do you accept?",
-        a: "We accept Visa, Mastercard, Amex, and Apple Pay through our secure, encrypted checkout.",
+        a: "We accept Visa, Mastercard, Amex, and Apple Pay through our secure, encrypted checkout. You can also pay cash on delivery, or split your payment with Tamara.",
       },
       {
         q: "Can I change or cancel my order?",
@@ -46,7 +46,7 @@ const FAQ_GROUPS: FaqGroup[] = [
       },
       {
         q: "How long will delivery take?",
-        a: "Most orders are dispatched within 24 hours and delivered within 2–4 business days, depending on your location.",
+        a: "Most orders are dispatched within 24 hours and delivered within 1–3 working days, depending on your location.",
       },
       {
         q: "Can I track my order?",
