@@ -10,6 +10,8 @@ import {
   BUSINESS_PHONE_DISPLAY,
   BUSINESS_WHATSAPP,
   BUSINESS_WHATSAPP_DISPLAY,
+  BUSINESS_WHATSAPP_SUPPORT,
+  BUSINESS_WHATSAPP_SUPPORT_DISPLAY,
   BUSINESS_MAPS_URL,
 } from "@/lib/seo";
 
@@ -18,8 +20,6 @@ export const revalidate = 86400;
 const CONTACT_EMAIL = BUSINESS_EMAIL;
 const CONTACT_PHONE = BUSINESS_PHONE_DISPLAY;
 const CONTACT_PHONE_HREF = BUSINESS_PHONE;
-const WHATSAPP = BUSINESS_WHATSAPP_DISPLAY;
-const WHATSAPP_HREF = BUSINESS_WHATSAPP;
 const ADDRESS =
   "Shop 6, Baniyas Complex Building, Opp. Choithrams, Deira, Dubai";
 const MAPS_URL = BUSINESS_MAPS_URL;
@@ -58,9 +58,15 @@ const METHODS = [
   },
   {
     icon: WhatsAppIcon,
-    title: "WhatsApp",
-    value: WHATSAPP,
-    href: `https://wa.me/${WHATSAPP_HREF}`,
+    title: "WhatsApp: Live Support",
+    value: BUSINESS_WHATSAPP_SUPPORT_DISPLAY,
+    href: `https://wa.me/${BUSINESS_WHATSAPP_SUPPORT}`,
+  },
+  {
+    icon: WhatsAppIcon,
+    title: "WhatsApp: Complaints & Bulk Orders",
+    value: BUSINESS_WHATSAPP_DISPLAY,
+    href: `https://wa.me/${BUSINESS_WHATSAPP}`,
   },
   {
     icon: MapPin,
@@ -132,14 +138,14 @@ export default async function ContactPage() {
                     {...(method.href.startsWith("http")
                       ? { target: "_blank", rel: "noopener noreferrer" }
                       : {})}
-                    className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] p-4 hover:border-[#F9D20F] transition-colors"
+                    className="sm:last:odd:col-span-2 flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] p-4 hover:border-[#F9D20F] transition-colors"
                   >
                     {inner}
                   </a>
                 ) : (
                   <div
                     key={method.title}
-                    className="flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] p-4"
+                    className="sm:last:odd:col-span-2 flex items-center gap-3 rounded-lg border border-[#E2E8F0] bg-[#F5F7FA] p-4"
                   >
                     {inner}
                   </div>

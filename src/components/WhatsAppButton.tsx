@@ -1,6 +1,7 @@
 "use client";
 
 import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
+import { BUSINESS_WHATSAPP_SUPPORT } from "@/lib/seo";
 
 /**
  * Floating WhatsApp support button.
@@ -10,7 +11,7 @@ import WhatsAppIcon from "@/components/icons/WhatsAppIcon";
 export default function WhatsAppButton() {
   return (
     <a
-      href="https://wa.me/971554017113"
+      href={`https://wa.me/${BUSINESS_WHATSAPP_SUPPORT}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with us on WhatsApp"

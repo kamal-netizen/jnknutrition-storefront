@@ -68,6 +68,10 @@ export const HAS_LOCAL_BUSINESS_DATA = Boolean(BUSINESS_STREET_ADDRESS);
 // Display-formatted counterparts to the schema values above. Kept here so the
 // footer and the contact page can never drift apart.
 export const BUSINESS_PHONE_DISPLAY = "+971 4 252 2426";
+/** Live support: the floating chat button and the contact page. */
+export const BUSINESS_WHATSAPP_SUPPORT = "971554017113";
+export const BUSINESS_WHATSAPP_SUPPORT_DISPLAY = "+971 55 401 7113";
+/** Management line: complaints and bulk sales. */
 export const BUSINESS_WHATSAPP = "971556238582";
 export const BUSINESS_WHATSAPP_DISPLAY = "+971 55 623 8582";
 export const BUSINESS_EMAIL = "support@jnknutrition.com";
