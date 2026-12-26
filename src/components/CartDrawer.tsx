@@ -98,7 +98,7 @@ export default function CartDrawer() {
                       </Link>
                       {line.merchandise.title !== "Default Title" && (
                           <p className="text-xs text-[#55637A] mt-0.5">
-                          {line.merchandise.title}
+                          <span dir="auto">{line.merchandise.title}</span>
                         </p>
                       )}
                       <div className="flex items-center justify-between mt-2">

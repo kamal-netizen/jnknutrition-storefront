@@ -133,7 +133,8 @@ export default function AddToCart({ product, media, onVariantChange }: Props) {
                       ))}
                     </span>
                   )}
-                  {variant.title}
+                  {/* Own direction, or "1000 mg" reads "mg 1000" on Arabic pages. */}
+                  <span dir="auto">{variant.title}</span>
                   {!variant.availableForSale && <span className="sr-only">({c.soldOut})</span>}
                 </button>
               );

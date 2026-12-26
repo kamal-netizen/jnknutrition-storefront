@@ -85,7 +85,7 @@ export default function CartPage() {
                     </Link>
                     {line.merchandise.title !== "Default Title" && (
                       <p className="text-sm text-[#55637A] mt-0.5">
-                        {line.merchandise.title}
+                        <span dir="auto">{line.merchandise.title}</span>
                       </p>
                     )}
 
