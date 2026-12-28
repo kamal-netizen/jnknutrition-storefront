@@ -113,6 +113,19 @@ const nextConfig: NextConfig = {
         destination: "/ar/collections/today-deals",
         permanent: false,
       },
+      // The Christmas gift guide (16–28 Dec 2026) is gone too. It gathered
+      // products from across the store at full price, so its links land on the
+      // whole catalog rather than on the deals.
+      {
+        source: "/gift-guide",
+        destination: "/products",
+        permanent: false,
+      },
+      {
+        source: "/ar/gift-guide",
+        destination: "/ar/products",
+        permanent: false,
+      },
       // Shopify's nested product URL → the flat one this app serves.
       {
         source: "/collections/:collection/products/:handle",

@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "@/components/LocaleLink";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useDict, useLocale } from "@/lib/locale-context";
-import { FESTIVE_HERO, GIFT_GUIDE_PATH, type FestiveAct } from "@/lib/seasonal";
+import { NEW_YEAR_HERO } from "@/lib/seasonal";
 
 type Banner = {
   src: string;
@@ -13,7 +13,6 @@ type Banner = {
   srcByLocale?: Record<string, string>;
   /** Alt text from the dictionaries: it repeats the artwork's own words. */
   altKey:
-    | "heroAltFestive"
     | "heroAltNewYear"
     | "heroAltBestSellers"
     | "heroAltCoreChamps"
@@ -27,22 +26,15 @@ type Banner = {
 // File names carry no spaces: see localSrc() in lib/shopify-image-loader.ts.
 
 /**
- * Leads the carousel while lib/seasonal.ts says the festive window is open:
- * one slide per act. Both link to the gift guide, which follows the act too.
+ * Leads the carousel while lib/seasonal.ts says the New Year window is open.
+ * Links to the whole catalog, best sellers first: the artwork shows protein,
+ * creatine and pre-workout, and promises no deal.
  */
-const FESTIVE_BANNERS: Record<FestiveAct, Banner> = {
-  christmas: {
-    src: FESTIVE_HERO.christmas.en,
-    srcByLocale: { ar: FESTIVE_HERO.christmas.ar },
-    altKey: "heroAltFestive",
-    href: GIFT_GUIDE_PATH,
-  },
-  "new-year": {
-    src: FESTIVE_HERO["new-year"].en,
-    srcByLocale: { ar: FESTIVE_HERO["new-year"].ar },
-    altKey: "heroAltNewYear",
-    href: GIFT_GUIDE_PATH,
-  },
+const NEW_YEAR_BANNER: Banner = {
+  src: NEW_YEAR_HERO.en,
+  srcByLocale: { ar: NEW_YEAR_HERO.ar },
+  altKey: "heroAltNewYear",
+  href: "/products",
 };
 
 const BANNERS: Banner[] = [
@@ -69,14 +61,14 @@ const BANNERS: Banner[] = [
 const INTERVAL = 5000;
 
 type Props = {
-  /** The festive act, decided on the server from the date: null outside the window. */
-  festive?: FestiveAct | null;
+  /** Whether the New Year slide shows, decided on the server from the date. */
+  newYear?: boolean;
 };
 
-export default function HeroBanner({ festive = null }: Props) {
+export default function HeroBanner({ newYear = false }: Props) {
   const t = useDict().home;
   const locale = useLocale();
-  const banners = festive ? [FESTIVE_BANNERS[festive], ...BANNERS] : BANNERS;
+  const banners = newYear ? [NEW_YEAR_BANNER, ...BANNERS] : BANNERS;
   const count = banners.length;
   const [index, setIndex] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);

@@ -1,0 +1,114 @@
+/* New Year 2027: the gold party lights under the site header (NewYearLights).
+   The hero slide is a plain image and needs nothing from here.
+
+   The string is a rendered image (/seasonal/new-year-2027/garland.webp, a
+   ChatGPT render, see banner-work/2026-12/prompts/garland-ny.md): one swag
+   whose wire ends meet at the same height, tiled across the page. Nothing here
+   draws art in CSS.
+
+   Served from /public rather than bundled into globals.css. It is only needed
+   while the window is open (lib/seasonal.ts), and inside the global stylesheet
+   it would be render-blocking CSS on every page all year. NewYearLights renders
+   a React <link precedence> for it, so it loads only while the lights show.
+
+   Cached for a year as immutable (next.config.ts): to change a rule or the
+   image after it has shipped, change the file name, and NEW_YEAR_CSS in
+   lib/seasonal.ts. Plain CSS only — nothing here goes through PostCSS or
+   Tailwind. */
+
+/* One swag, tiled from the middle so the page is symmetric. The bulbs blink:
+   two glow layers, each the same tile brighter and blurred, masked to alternate
+   bulbs and fading in and out in turn, without end. Only opacity moves, on the
+   compositor.
+
+   The masks are feathered circles around the bulb centres, measured from the
+   render (cropped to 2172 x 500, seven bulbs), and repeat with it. With seven
+   bulbs to a swag, the two gold end bulbs where swags meet blink together. The
+   stars between the bulbs stay as they are. */
+.fx-lights {
+  position: relative;
+  isolation: isolate;
+  height: 44px;
+  pointer-events: none;
+  user-select: none;
+  background: url("/seasonal/new-year-2027/garland.webp") repeat-x 50% 0 / auto 44px;
+  animation: fxFadeIn 0.7s ease-out backwards;
+}
+
+/* The bulbs unlit: the same tile darkened, masked to the bulb glass only, so
+   a bulb looks off between its flashes. Warmed as well: gold that is only
+   darkened turns olive. The pale halos around the bulbs stay as they are:
+   darkened, they would turn grey on the white page. */
+.fx-lights > i {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: inherit;
+  filter: brightness(0.8) sepia(0.35) hue-rotate(-10deg) saturate(0.8);
+  -webkit-mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='2172' height='500' viewBox='0 0 2172 500'><defs><radialGradient id='g'><stop offset='.75' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><circle cx='161' cy='199' r='70'/><circle cx='470' cy='297' r='70'/><circle cx='780' cy='352' r='70'/><circle cx='1087' cy='373' r='70'/><circle cx='1393' cy='352' r='70'/><circle cx='1704' cy='297' r='70'/><circle cx='2012' cy='199' r='70'/></g></svg>") repeat-x 50% 0 / auto 44px;
+  mask: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='2172' height='500' viewBox='0 0 2172 500'><defs><radialGradient id='g'><stop offset='.75' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><circle cx='161' cy='199' r='70'/><circle cx='470' cy='297' r='70'/><circle cx='780' cy='352' r='70'/><circle cx='1087' cy='373' r='70'/><circle cx='1393' cy='352' r='70'/><circle cx='1704' cy='297' r='70'/><circle cx='2012' cy='199' r='70'/></g></svg>") repeat-x 50% 0 / auto 44px;
+}
+
+/* The two blinking sets, over the unlit bulbs. */
+.fx-lights::before,
+.fx-lights::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: inherit;
+  opacity: 0;
+  -webkit-mask: var(--fx-bulbs) repeat-x 50% 0 / auto 44px;
+  mask: var(--fx-bulbs) repeat-x 50% 0 / auto 44px;
+  animation: fxBlink 1.1s ease-in-out infinite alternate;
+}
+
+/* Bulbs 1, 3, 5 and 7: the gold ones. Much brighter and the gold goes lemon. */
+.fx-lights::before {
+  filter: brightness(1.15) saturate(1.3) blur(0.8px);
+  --fx-bulbs: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='2172' height='500' viewBox='0 0 2172 500'><defs><radialGradient id='g'><stop offset='.5' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><circle cx='161' cy='199' r='145'/><circle cx='780' cy='352' r='145'/><circle cx='1393' cy='352' r='145'/><circle cx='2012' cy='199' r='145'/></g></svg>");
+}
+
+/* Bulbs 2, 4 and 6: the champagne ones. Half a beat behind, so they light as
+   the gold ones go out. */
+.fx-lights::after {
+  filter: brightness(1.3) saturate(1.1) hue-rotate(-8deg) blur(1px);
+  --fx-bulbs: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='2172' height='500' viewBox='0 0 2172 500'><defs><radialGradient id='g'><stop offset='.5' stop-color='%23fff'/><stop offset='1' stop-color='%23fff' stop-opacity='0'/></radialGradient></defs><g fill='url(%23g)'><circle cx='470' cy='297' r='145'/><circle cx='1087' cy='373' r='145'/><circle cx='1704' cy='297' r='145'/></g></svg>");
+  animation-delay: -1.1s;
+}
+
+@keyframes fxBlink {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fxFadeIn {
+  from { opacity: 0; }
+}
+
+@media (max-width: 767px) {
+  .fx-lights {
+    height: 36px;
+    background-size: auto 36px;
+  }
+
+  .fx-lights > i,
+  .fx-lights::before,
+  .fx-lights::after {
+    -webkit-mask-size: auto 36px;
+    mask-size: auto 36px;
+  }
+}
+
+/* No blinking: the lights hang lit, as rendered. */
+@media (prefers-reduced-motion: reduce) {
+  .fx-lights,
+  .fx-lights::before,
+  .fx-lights::after {
+    animation: none !important;
+  }
+
+  .fx-lights > i {
+    display: none;
+  }
+}

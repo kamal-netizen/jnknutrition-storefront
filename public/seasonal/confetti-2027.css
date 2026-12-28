@@ -1,0 +1,98 @@
+/* Gold confetti falling over every page while the New Year window is open
+   (components/Confetti.tsx, mounted by the layout). 28 Dec 2026.
+
+   Drawn in code: the paper strips and round pieces are plain gradients, and the
+   sparkle is the inline SVG below. The whole effect is this file, with no image
+   requests. Three golds, each with a darker end, so a piece shows on the white
+   pages as well as on the dark hero.
+
+   Each piece is two elements. The outer <i> falls: one linear translate from
+   above the screen to below it. The inner <b> flutters, turning over as paper
+   does, or twinkles for the sparkles. Only transform and opacity animate, so
+   the compositor moves the confetti and the main thread does no work per frame.
+
+   Sits at z-index 50 after the header in the page, so it falls over the
+   sticky header. Sheets, the WhatsApp button and toasts come later in the
+   page or higher, so they stay above it. The pointer passes through.
+
+   Served immutable for a year (next.config.ts): to change a rule after it
+   ships, change the file name and CONFETTI_CSS in lib/seasonal.ts. Plain CSS
+   only: nothing here goes through PostCSS or Tailwind. */
+
+.fx-confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  contain: strict;
+  animation: fxConfettiIn 2.5s ease-out both;
+}
+
+.fx-confetti i {
+  position: absolute;
+  top: 0;
+  animation: fxDrop linear infinite;
+}
+
+.fx-confetti b {
+  display: block;
+  animation: fxFlutter ease-in-out infinite alternate;
+}
+
+.fx-confetti .fx-gold {
+  --fx-from: #fbdc4a;
+  --fx-to: #dba70c;
+}
+
+.fx-confetti .fx-deep {
+  --fx-from: #e8b21c;
+  --fx-to: #b57f0a;
+}
+
+.fx-confetti .fx-pale {
+  --fx-from: #f3dfa6;
+  --fx-to: #cfa954;
+}
+
+.fx-confetti .fx-strip {
+  border-radius: 1px;
+  background: linear-gradient(160deg, var(--fx-from), var(--fx-to));
+}
+
+.fx-confetti .fx-dot {
+  border-radius: 50%;
+  background: linear-gradient(160deg, var(--fx-from), var(--fx-to));
+}
+
+/* Four-point sparkle with a pale centre. It twinkles instead of fluttering. */
+.fx-confetti .fx-spark {
+  background: center / contain no-repeat url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'><path d='M0-11.5C.8-3.2 3.2-.8 11.5 0C3.2.8.8 3.2 0 11.5C-.8 3.2-3.2.8-11.5 0C-3.2-.8-.8-3.2 0-11.5Z' fill='%23e3a82b' stroke='%239a6a0c' stroke-opacity='.45' stroke-width='.7'/><circle r='1.7' fill='%23fff7dd'/></svg>");
+  animation-name: fxTwinkle;
+}
+
+@keyframes fxConfettiIn {
+  from { opacity: 0; }
+}
+
+/* Top to bottom of the screen with a light drift to the right. */
+@keyframes fxDrop {
+  from { transform: translate3d(0, -32px, 0); }
+  to { transform: translate3d(40px, calc(100vh + 32px), 0); }
+}
+
+/* Side to side while the paper turns over. */
+@keyframes fxFlutter {
+  from { transform: translateX(-9px) rotate(-50deg) rotateX(-20deg); }
+  to { transform: translateX(9px) rotate(65deg) rotateX(200deg); }
+}
+
+@keyframes fxTwinkle {
+  from { transform: scale(0.5); opacity: 0.35; }
+  to { transform: scale(1.05); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-confetti { display: none; }
+}

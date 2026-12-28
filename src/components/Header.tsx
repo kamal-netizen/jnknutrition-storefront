@@ -41,7 +41,7 @@ import {
   collectionHref,
 } from "@/lib/nav";
 import type { Collection } from "@/lib/queries/collections";
-import { SANTA_HAT, type FestiveAct } from "@/lib/seasonal";
+import { PARTY_HAT } from "@/lib/seasonal";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/jnk-nutrition/id6743687638";
 const PLAY_STORE_URL =
@@ -49,20 +49,17 @@ const PLAY_STORE_URL =
 
 type HeaderDict = ReturnType<typeof useDict>["header"];
 
-type FestiveDict = ReturnType<typeof useDict>["festive"];
-
 function buildAnnouncements(
   t: HeaderDict,
-  festive: FestiveAct | null,
-  f: FestiveDict
+  newYear: boolean
 ): React.ReactNode[] {
   return [
-    // The festive line leads the rotation while the window is open
+    // The New Year line leads the rotation while the window is open
     // (lib/seasonal.ts). The count is fixed for a given page, as below.
-    ...(festive
+    ...(newYear
       ? [
-          <span key="festive" className="font-bold text-[#F9D20F]">
-            {festive === "christmas" ? f.announceChristmas : f.announceNewYear}
+          <span key="new-year" className="font-bold text-[#F9D20F]">
+            {t.newYear}
           </span>,
         ]
       : []),
@@ -141,14 +138,11 @@ const MOBILE_SECTIONS = [
 
 export default function Header({
   collections = [],
-  festive = null,
-  santaHat = false,
+  newYear = false,
 }: {
   collections?: Collection[];
-  /** The festive act, from lib/seasonal.ts in the layout: null outside the window. */
-  festive?: FestiveAct | null;
-  /** Put the Santa hat on the logo (lib/seasonal.ts SANTA_HAT; the layout decides when). */
-  santaHat?: boolean;
+  /** The New Year window is open (lib/seasonal.ts, read in the layout): the strip's line and the logo's party hat. */
+  newYear?: boolean;
 }) {
   const cartCount = useCartCount();
   const { openCart } = useCartStore();
@@ -160,7 +154,7 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t, festive, dict.festive);
+  const ANNOUNCEMENTS = buildAnnouncements(t, newYear);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {
@@ -529,23 +523,23 @@ export default function Header({
                   priority
                   className="h-9 w-auto"
                 />
-                {santaHat && (
-                  // Worn on the "J": the brim covers the top of its stem and
-                  // the pompom hangs toward the N. Placed in px against the
-                  // 36px-tall logo; the hat's top stays inside the header.
-                  // Plain <img>: a 3 KB file needs no loader, and lazy keeps
+                {newYear && (
+                  // Worn on the "J": the tinsel trim covers the top of its
+                  // stem. Placed in px against the 36px-tall logo; the
+                  // pompom stays inside the header.
+                  // Plain <img>: a 4 KB file needs no loader, and lazy keeps
                   // React from preloading it ahead of the page's own images.
                   // eslint-disable-next-line @next/next/no-img-element
                   <img
-                    src={SANTA_HAT}
+                    src={PARTY_HAT}
                     alt=""
                     aria-hidden="true"
-                    width={72}
-                    height={58}
+                    width={66}
+                    height={88}
                     loading="lazy"
                     decoding="async"
                     draggable={false}
-                    className="pointer-events-none absolute left-[6px] top-[-13px] w-6 h-auto rotate-[8deg] origin-[40%_100%]"
+                    className="pointer-events-none absolute left-[5px] top-[-13px] w-4 h-auto rotate-[-8deg] origin-[50%_100%]"
                   />
                 )}
               </span>

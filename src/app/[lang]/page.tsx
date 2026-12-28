@@ -16,7 +16,7 @@ import SectionHeading from "@/components/home/SectionHeading";
 import ShelfSection, { type ShelfScene } from "@/components/home/ShelfSection";
 import UAEFlagBanner from "@/components/home/UAEFlagBanner";
 import DealsBanner from "@/components/home/DealsBanner";
-import { festiveAct } from "@/lib/seasonal";
+import { isNewYearLive } from "@/lib/seasonal";
 import { notAdHidden } from "@/lib/ad-landing";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, DEFAULT_KEYWORDS } from "@/lib/seo";
@@ -157,8 +157,8 @@ export default async function Home({ params }: PageProps) {
   const muscleRulzProducts = nodes(muscleRulz?.products);
   const proscienceNutraProducts = nodes(proscienceNutra?.products);
 
-  // Festive hero slide (lib/seasonal.ts): null outside the window.
-  const festive = festiveAct(locale.code);
+  // New Year hero slide (lib/seasonal.ts): only inside the window.
+  const newYear = isNewYearLive(locale.code);
 
   return (
     <div className="flex flex-col">
@@ -171,10 +171,10 @@ export default async function Home({ params }: PageProps) {
           mobile CLS 0.798). */}
 
       {/* Hero — carousel on desktop, hidden on mobile (category grid takes over).
-          The festive slide leads it while the festive window is open, on both
+          The New Year slide leads it while its window is open, on both
           locales: it has its own Arabic artwork. */}
       <div className="hidden md:block md:-order-1">
-        <HeroBanner festive={festive} />
+        <HeroBanner newYear={newYear} />
       </div>
 
       {/* ─── Shop your goal ───────────────────────────────────── */}

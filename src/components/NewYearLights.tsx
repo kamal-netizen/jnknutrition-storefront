@@ -1,15 +1,13 @@
 /**
- * A garland of fairy lights under the site header while the festive window is
- * open (lib/seasonal.ts — the layout gates it). It hangs where the National Day
- * flags did.
+ * A string of gold party lights and stars under the site header while the New
+ * Year window is open (lib/seasonal.ts — the layout gates it).
  *
- * The garland is a rendered image (public/seasonal/festive-2026/garland.webp,
+ * The string is a rendered image (public/seasonal/new-year-2027/garland.webp,
  * one swag whose wire ends meet at the same height), tiled across the page as
  * a CSS background: one element, however wide the screen. The bulbs blink: a
  * darkened copy of the tile shows them unlit, and two blurred, brighter copies,
  * each masked to alternate bulbs, light them in turn for as long as the page
- * is open. All of it is `.fx-lights*` rules in the festive stylesheet. The
- * same garland hangs through both acts.
+ * is open. All of it is `.fx-lights*` rules in the New Year stylesheet.
  *
  * Purely decorative: hidden from assistive tech and from the pointer. It sits
  * in normal flow under the sticky header with its height fixed in the server
@@ -17,13 +15,13 @@
  * markup and CSS only.
  */
 
-import { FESTIVE_CSS } from "@/lib/seasonal";
+import { NEW_YEAR_CSS } from "@/lib/seasonal";
 
-export default function FestiveLights() {
+export default function NewYearLights() {
   return (
     <div className="fx-lights" aria-hidden="true">
-      {/* Hoisted into <head> and deduped by React; see FESTIVE_CSS. */}
-      <link rel="stylesheet" href={FESTIVE_CSS} precedence="default" />
+      {/* Hoisted into <head> and deduped by React; see NEW_YEAR_CSS. */}
+      <link rel="stylesheet" href={NEW_YEAR_CSS} precedence="default" />
       {/* The bulbs unlit, under the two blinking sets (`.fx-lights > i`). */}
       <i />
     </div>
