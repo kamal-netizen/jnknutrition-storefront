@@ -309,6 +309,8 @@ const en = {
     addedToCart: "Added to Cart",
     orderSummary: "Order Summary",
     continueShopping: "Continue Shopping",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
   },
   cart: {
     yourCart: "Your Cart",
@@ -712,6 +714,8 @@ const ar: Dictionary = {
     addedToCart: "تمت الإضافة إلى السلة",
     orderSummary: "ملخص الطلب",
     continueShopping: "متابعة التسوق",
+    zoomIn: "تكبير الصورة",
+    zoomOut: "تصغير الصورة",
   },
   cart: {
     yourCart: "سلتك",
