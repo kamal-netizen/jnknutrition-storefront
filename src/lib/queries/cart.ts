@@ -55,6 +55,7 @@ export type CartLineMerchandise = {
     id: string;
     title: string;
     handle: string;
+    tags: string[];
     images: { edges: { node: CartLineImage }[] };
   };
 };
@@ -116,7 +117,7 @@ const CART_FRAGMENT = `
               selectedOptions { name value }
               image { url altText width height }
               product {
-                id title handle
+                id title handle tags
                 images(first: 1) { edges { node { url altText width height } } }
               }
             }

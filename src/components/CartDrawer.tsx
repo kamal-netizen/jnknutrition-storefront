@@ -27,7 +27,8 @@ export default function CartDrawer() {
         side="right"
         className="bg-white border-l border-[#E2E8F0] w-full sm:max-w-md flex flex-col p-0"
       >
-        <SheetHeader className="px-6 py-5 border-b border-[#E2E8F0]">
+        {/* Right padding clears the sheet's close button (right-3 in both languages). */}
+        <SheetHeader className="pl-6 pr-12 py-5 border-b border-[#E2E8F0]">
           <SheetTitle className="text-[#0B0F14] font-bold text-lg flex items-center gap-2">
             <ShoppingBag className="w-5 h-5 text-[#F9D20F]" />
             {ct.yourCart}

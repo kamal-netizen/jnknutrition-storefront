@@ -139,15 +139,19 @@ export const RETURN_FEES = "";
  * eligible but bare. Shipping and return annotations are what fill them out.
  *
  * The free-shipping rate is only claimed on variants that actually clear the
- * threshold; below it the block carries destination and delivery speed only,
+ * threshold, or on a product that ships free by itself (`shipsFree` in
+ * lib/shipping.ts); otherwise the block carries destination and delivery speed only,
  * because a free-shipping claim Google can disprove at checkout costs the whole
  * enhancement.
  */
-export function offerShippingDetails(priceAmount: string | number) {
+export function offerShippingDetails(
+  priceAmount: string | number,
+  shipsFree = false
+) {
   const value =
     typeof priceAmount === "number" ? priceAmount : Number.parseFloat(priceAmount);
   const qualifiesForFreeShipping =
-    Number.isFinite(value) && value >= FREE_SHIPPING_THRESHOLD;
+    shipsFree || (Number.isFinite(value) && value >= FREE_SHIPPING_THRESHOLD);
 
   return {
     "@type": "OfferShippingDetails",

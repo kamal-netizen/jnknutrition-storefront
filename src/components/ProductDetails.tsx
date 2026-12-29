@@ -21,7 +21,8 @@ import StickyAddToCart from "@/components/StickyAddToCart";
 import ProductCard from "@/components/ProductCard";
 import type { VariantMedia } from "@/lib/flavours";
 import { isBuyOneGetOne } from "@/lib/offers";
-import { PRODUCT_FAQ } from "@/lib/product-faq";
+import { productFaq } from "@/lib/product-faq";
+import { shipsFree } from "@/lib/shipping";
 
 type Props = {
   product: Product;
@@ -148,10 +149,14 @@ export default function ProductDetails({ product, media, recommendations, descri
 
           <div className="mt-4 flex items-center gap-2 text-sm text-[#55637A]">
             <Truck className="w-4 h-4 text-[#F9D20F] shrink-0" />
-            <span>
-              {t.freeShippingOver}{" "}
-              <span className="font-bold text-[#0B0F14]">{locale.code === "ar" ? "149 د.إ" : "AED149"}</span>
-            </span>
+            {shipsFree(product) ? (
+              <span className="font-bold text-[#0B0F14]">{t.freeDeliveryOffer}</span>
+            ) : (
+              <span>
+                {t.freeShippingOver}{" "}
+                <span className="font-bold text-[#0B0F14]">{locale.code === "ar" ? "149 د.إ" : "AED149"}</span>
+              </span>
+            )}
           </div>
 
           <div className="mt-10 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
@@ -188,7 +193,7 @@ export default function ProductDetails({ product, media, recommendations, descri
                 </p>
                 <p>
                   <span className="font-bold text-[#0B0F14]">{t.freeShippingLabel}</span>{" "}
-                  {t.freeShippingBody}
+                  {shipsFree(product) ? t.freeDeliveryOfferBody : t.freeShippingBody}
                 </p>
                 <p>
                   <span className="font-bold text-[#0B0F14]">{t.easyReturnsLabel}</span>{" "}
@@ -219,7 +224,7 @@ export default function ProductDetails({ product, media, recommendations, descri
           {t.faq}
         </h2>
         <div className="max-w-3xl divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
-          {PRODUCT_FAQ.map((item) => (
+          {productFaq(product).map((item) => (
             <details key={item.question} className="group py-4">
               <summary className="flex cursor-pointer items-center justify-between gap-4 list-none font-bold text-[#0B0F14]">
                 <span>{item.question}</span>

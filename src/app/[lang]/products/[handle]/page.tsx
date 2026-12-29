@@ -19,7 +19,8 @@ import {
 } from "@/lib/seo";
 import { composeProductSerp } from "@/lib/seo-serp";
 import { getLocale, localizePath, hreflangAlternates } from "@/lib/i18n";
-import { PRODUCT_FAQ } from "@/lib/product-faq";
+import { productFaq } from "@/lib/product-faq";
+import { shipsFree } from "@/lib/shipping";
 
 export const revalidate = 1800;
 
@@ -146,7 +147,10 @@ export default async function ProductPage({ params }: Props) {
         : "https://schema.org/OutOfStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@type": "Organization", name: SITE_NAME },
-      shippingDetails: offerShippingDetails(variant.price.amount),
+      shippingDetails: offerShippingDetails(
+        variant.price.amount,
+        shipsFree(product)
+      ),
       hasMerchantReturnPolicy: MERCHANT_RETURN_POLICY,
     })),
   };
@@ -179,7 +183,7 @@ export default async function ProductPage({ params }: Props) {
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: PRODUCT_FAQ.map((item) => ({
+    mainEntity: productFaq(product).map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {

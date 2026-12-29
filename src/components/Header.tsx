@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "@/components/LocaleLink";
-import { GRENADE_OFFER } from "@/lib/offers";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -52,24 +51,10 @@ type HeaderDict = ReturnType<typeof useDict>["header"];
 
 function buildAnnouncements(
   t: HeaderDict,
-  newYear: boolean,
-  grenadeOffer: boolean
+  newYear: boolean
 ): React.ReactNode[] {
   return [
-    // The Grenade offer leads while it runs (lib/offers.ts): the only place
-    // phones see it, since the homepage carousel is desktop only.
-    ...(grenadeOffer
-      ? [
-          <Link
-            key="grenade-offer"
-            href={GRENADE_OFFER.href}
-            className="font-bold text-[#F9D20F] hover:underline underline-offset-4"
-          >
-            {t.grenadeOffer}
-          </Link>,
-        ]
-      : []),
-    // The New Year line comes next while the window is open
+    // The New Year line leads the rotation while the window is open
     // (lib/seasonal.ts). The count is fixed for a given page, as below.
     ...(newYear
       ? [
@@ -154,13 +139,13 @@ const MOBILE_SECTIONS = [
 export default function Header({
   collections = [],
   newYear = false,
-  grenadeOffer = false,
+  announcementBar = true,
 }: {
   collections?: Collection[];
   /** The New Year window is open (lib/seasonal.ts, read in the layout): the strip's line and the logo's party hat. */
   newYear?: boolean;
-  /** The Grenade offer runs (lib/offers.ts, read in the layout): the strip's first line. */
-  grenadeOffer?: boolean;
+  /** The navy bar of rotating lines above the header. Off while an offer strip has that place (layout). */
+  announcementBar?: boolean;
 }) {
   const cartCount = useCartCount();
   const { openCart } = useCartStore();
@@ -172,7 +157,7 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t, newYear, grenadeOffer);
+  const ANNOUNCEMENTS = buildAnnouncements(t, newYear);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {
@@ -197,17 +182,14 @@ export default function Header({
   // Rotate announcement-bar USP messages. Count is fixed (see buildAnnouncements)
   // so the rotation is stable regardless of locale.
   const announcementCount = ANNOUNCEMENTS.length;
-  // Holds still under the pointer or keyboard focus, so a linked line cannot
-  // vanish as someone goes to click it.
-  const [announcementHeld, setAnnouncementHeld] = useState(false);
   useEffect(() => {
-    if (announcementHeld) return;
+    if (!announcementBar) return;
     const id = setInterval(
       () => setAnnouncement((i) => (i + 1) % announcementCount),
       4000
     );
     return () => clearInterval(id);
-  }, [announcementCount, announcementHeld]);
+  }, [announcementBar, announcementCount]);
 
   // Predictive search with debounce
   useEffect(() => {
@@ -260,33 +242,31 @@ export default function Header({
   return (
     <>
       {/* Announcement bar */}
-      <div className="bg-[#082D4C] border-b border-[#0D3E66]">
-        <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-center gap-2">
-          <span
-            key={announcement}
-            className="text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] animate-in fade-in duration-500"
-            aria-live="polite"
-            onMouseEnter={() => setAnnouncementHeld(true)}
-            onMouseLeave={() => setAnnouncementHeld(false)}
-            onFocus={() => setAnnouncementHeld(true)}
-            onBlur={() => setAnnouncementHeld(false)}
-          >
-            {ANNOUNCEMENTS[announcement]}
-          </span>
-          <span className="hidden md:inline h-4 w-px bg-[#3A5B7A]" aria-hidden="true" />
-          <a
-            href={PLAY_STORE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={(e) => {
-              e.currentTarget.href = getAppStoreUrl();
-            }}
-            className="hidden md:inline text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] transition-colors hover:text-[#F9D20F]"
-          >
-            {t.downloadApp} <span className="font-bold text-white">{t.jnkApp}</span>
-          </a>
+      {announcementBar && (
+        <div className="bg-[#082D4C] border-b border-[#0D3E66]">
+          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-center gap-2">
+            <span
+              key={announcement}
+              className="text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] animate-in fade-in duration-500"
+              aria-live="polite"
+            >
+              {ANNOUNCEMENTS[announcement]}
+            </span>
+            <span className="hidden md:inline h-4 w-px bg-[#3A5B7A]" aria-hidden="true" />
+            <a
+              href={PLAY_STORE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => {
+                e.currentTarget.href = getAppStoreUrl();
+              }}
+              className="hidden md:inline text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] transition-colors hover:text-[#F9D20F]"
+            >
+              {t.downloadApp} <span className="font-bold text-white">{t.jnkApp}</span>
+            </a>
+          </div>
         </div>
-      </div>
+      )}
 
       <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -18,6 +18,7 @@ import NewYearLights from "@/components/NewYearLights";
 import Confetti from "@/components/Confetti";
 import { isNewYearLive } from "@/lib/seasonal";
 import { isGrenadeOfferLive } from "@/lib/offers";
+import OfferStrip from "@/components/OfferStrip";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -136,6 +137,7 @@ export default async function RootLayout({
   const collections = await getCollections(20, shopLang);
   const dict = getDictionary(locale);
   const newYear = isNewYearLive(locale.code);
+  const offerLive = isGrenadeOfferLive();
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
@@ -290,7 +292,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <LocaleProvider code={locale.code} dict={dict}>
-          <Header collections={collections} newYear={newYear} grenadeOffer={isGrenadeOfferLive()} />
+          {/* Grenade buy 1 get 1 free, date-gated in lib/offers.ts. It has the top
+              of the page to itself: the navy announcement bar is down meanwhile. */}
+          {offerLive && <OfferStrip />}
+          <Header collections={collections} newYear={newYear} announcementBar={!offerLive} />
           {/* Gold lights under the header — date-gated in lib/seasonal.ts. */}
           {newYear && <NewYearLights />}
           {/* Confetti over every page, same window. After the header in the

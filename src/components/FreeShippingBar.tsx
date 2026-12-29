@@ -1,10 +1,10 @@
 "use client";
 
 import { Truck, Check } from "lucide-react";
-import { useCartSubtotal } from "@/lib/store/cart";
+import { useCartLines, useCartSubtotal } from "@/lib/store/cart";
 import {
   FREE_SHIPPING_CURRENCY,
-  freeShippingRemaining,
+  cartFreeShippingRemaining,
   freeShippingProgress,
 } from "@/lib/shipping";
 import { useDict, useLocale } from "@/lib/locale-context";
@@ -15,6 +15,7 @@ type Props = {
 
 export default function FreeShippingBar({ className }: Props) {
   const subtotal = useCartSubtotal();
+  const lines = useCartLines();
   const ct = useDict().cart;
   const locale = useLocale();
   if (!subtotal) return null;
@@ -22,9 +23,12 @@ export default function FreeShippingBar({ className }: Props) {
   const amount = parseFloat(subtotal.amount);
   if (Number.isNaN(amount)) return null;
 
-  const remaining = freeShippingRemaining(amount);
-  const progress = freeShippingProgress(amount);
+  const remaining = cartFreeShippingRemaining(
+    amount,
+    lines.map((l) => l.merchandise.product)
+  );
   const unlocked = remaining <= 0;
+  const progress = unlocked ? 1 : freeShippingProgress(amount);
 
   return (
     <div className={className}>

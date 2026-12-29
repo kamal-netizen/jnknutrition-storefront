@@ -17,12 +17,14 @@ export function isBuyOneGetOne(product: { tags: string[] }): boolean {
 
 /**
  * The Grenade buy 1 get 1 free promotion: the slide that leads the homepage
- * carousel and the line in the header strip (phones never see the carousel).
+ * carousel and the strip at the top of every page (components/OfferStrip.tsx).
+ * Both spell out the price, so a price change needs new art and new strip
+ * words (`offerStrip` in the dictionaries).
  *
  * The bars are best before March 2027, so both stop on 1 March, Gulf time, as
  * each page regenerates. The cart, news and wholesale pages are fully static
- * and keep the strip line until a deploy: deploy that day, and take the Shopify
- * listing and its discount down too. If the stock sells out sooner, set
+ * and keep the strip until a deploy: deploy that day, and take the Shopify
+ * listing, its discount and its free-delivery shipping profile down too. If the stock sells out sooner, set
  * `enabled` to false.
  */
 export const GRENADE_OFFER = {
@@ -38,6 +40,8 @@ export const GRENADE_OFFER = {
     en: "/banners/2026-12/grenade-bogo-en-1920x640.webp",
     ar: "/banners/2026-12/grenade-bogo-ar-1920x640.webp",
   },
+  /** Two of the boxes cut out, for the strip (banner-work/2026-12/grenade/strip.py). */
+  stripBoxes: "/banners/2026-12/grenade-strip-boxes.webp",
 };
 
 export function isGrenadeOfferLive(now = seasonalNow()): boolean {

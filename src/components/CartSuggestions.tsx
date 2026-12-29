@@ -7,7 +7,11 @@ import { Plus, Check, Loader2 } from "lucide-react";
 import type { ProductCardData } from "@/lib/queries/products";
 import { getProducts } from "@/lib/queries/products";
 import { useCartStore, useCartLines, useCartSubtotal } from "@/lib/store/cart";
-import { freeShippingRemaining, FREE_SHIPPING_CURRENCY } from "@/lib/shipping";
+import {
+  cartFreeShippingRemaining,
+  freeShippingRemaining,
+  FREE_SHIPPING_CURRENCY,
+} from "@/lib/shipping";
 import { useDict, useLocale } from "@/lib/locale-context";
 import { isBuyOneGetOne } from "@/lib/offers";
 import Price from "@/components/Price";
@@ -48,8 +52,14 @@ export default function CartSuggestions({ className, onNavigate }: Props) {
   }, []);
 
   const amount = subtotal ? parseFloat(subtotal.amount) : 0;
-  const remaining = freeShippingRemaining(amount);
+  const remaining = cartFreeShippingRemaining(
+    amount,
+    lines.map((l) => l.merchandise.product)
+  );
   const unlocked = remaining <= 0;
+  // Free delivery that comes from the products alone (lib/shipping.ts) is lost
+  // when anything else joins the cart below the usual threshold.
+  const minPrice = freeShippingRemaining(amount);
 
   const inCartKey = lines.map((l) => l.merchandise.product.handle).join(",");
 
@@ -62,7 +72,10 @@ export default function CartSuggestions({ className, onNavigate }: Props) {
     );
     if (unlocked) {
       // Free shipping met — show other products in a stable random order.
-      return [...available]
+      return available
+        .filter(
+          (p) => parseFloat(p.priceRange.minVariantPrice.amount) >= minPrice
+        )
         .sort((a, b) => hash(a.id + seed) - hash(b.id + seed))
         .slice(0, 3);
     }
@@ -74,7 +87,7 @@ export default function CartSuggestions({ className, onNavigate }: Props) {
           parseFloat(b.priceRange.minVariantPrice.amount)
       )
       .slice(0, 3);
-  }, [products, inCartKey, unlocked, seed]);
+  }, [products, inCartKey, unlocked, minPrice, seed]);
 
   if (!subtotal || Number.isNaN(amount)) return null;
   if (suggestions.length === 0) return null;

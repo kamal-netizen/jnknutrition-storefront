@@ -13,8 +13,9 @@
 /**
  * New Year 2027. Decoration only: no offer or discount goes with it ("no
  * discount", 14 Dec 2026). Gold party lights under the header, a line in the
- * header strip, a party hat on the logo, gold confetti over every page and a
- * hero slide near the front of the carousel. It took over from the Christmas dressing
+ * header strip (not seen while an offer strip has that place, lib/offers.ts), a
+ * party hat on the logo, gold confetti over every page and a hero slide near
+ * the front of the carousel. It took over from the Christmas dressing
  * (35dac87), whose snow, Santa hat and gift guide were removed on 28 Dec 2026.
  */
 const NEW_YEAR = {
