@@ -20,7 +20,8 @@ export function freeShippingRemaining(subtotal: number): number {
  * profile: add another product and the usual threshold decides for the whole
  * order, which is why the cart asks about every line.
  *
- * The product card does not read the tag: the photo carries its own badge.
+ * The product's photos carry their own free-delivery badge, so the product card
+ * leaves its pill off a tagged listing.
  */
 const FREE_DELIVERY_TAG = "FREE DELIVERY";
 

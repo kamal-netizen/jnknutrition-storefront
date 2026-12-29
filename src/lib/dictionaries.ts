@@ -42,7 +42,7 @@ const en = {
   // The strip at the top of every page while the Grenade offer runs (lib/offers.ts).
   offerStrip: {
     title: "Buy 1 get 1 free",
-    detail: "Grenade bars · 2 boxes AED 125",
+    detail: "Grenade bars · 2 boxes AED 150",
     freeDelivery: "Free delivery",
   },
   header: {
@@ -72,7 +72,7 @@ const en = {
     heroTitle: "Supplement Store in Dubai & UAE",
     heroBody:
       "JNK Nutrition is the UAE's official distributor of 100% genuine sports supplements — whey protein, pre-workout, creatine and more, with fast UAE-wide delivery and cash on delivery.",
-    heroAltGrenade: "Grenade Protein Bar — buy 1 get 1 free. 2 boxes of 12 for AED 125, mix any two flavours",
+    heroAltGrenade: "Grenade Protein Bar — buy 1 get 1 free. 2 boxes of 12 for AED 150, mix any two flavours",
     heroAltNewYear: "Happy New Year 2027 — new year, new PR. Free delivery over AED 149",
     heroAltBestSellers: "Best sellers — what the UAE is training on. 100% genuine, same-day delivery in Dubai",
     heroAltCoreChamps: "Core Champs — built for champs. Protein, mass and shred",
@@ -306,7 +306,7 @@ const en = {
     fastDeliveryBody: "Same-day dispatch on orders placed before the daily cut-off, with delivery across the UAE in 1–3 working days.",
     freeShippingLabel: "Free shipping:",
     freeShippingBody: "Enjoy free delivery on every order over AED 149.",
-    freeDeliveryOfferBody: "This offer ships free across the UAE when ordered on its own. With other products added, delivery is free when the whole order is over AED 149.",
+    freeDeliveryOfferBody: "This offer ships free across the UAE.",
     easyReturnsLabel: "Easy returns:",
     easyReturnsBody: "Unopened items can be returned within 7 days of delivery. Damaged or incorrect items are replaced free of charge.",
     faq: "Frequently Asked Questions",
@@ -465,7 +465,7 @@ const ar: Dictionary = {
   },
   offerStrip: {
     title: "اشترِ 1 واحصل على 1 مجانًا",
-    detail: "ألواح Grenade · علبتان بسعر 125 د.إ",
+    detail: "ألواح Grenade · علبتان بسعر 150 د.إ",
     freeDelivery: "توصيل مجاني",
   },
   header: {
@@ -494,7 +494,7 @@ const ar: Dictionary = {
     heroTitle: "متجر مكملات غذائية في دبي والإمارات",
     heroBody:
       "JNK Nutrition هو الموزّع الرسمي في الإمارات للمكملات الرياضية الأصلية 100% — واي بروتين، ما قبل التمرين، كرياتين والمزيد، مع توصيل سريع لكل الإمارات والدفع عند الاستلام.",
-    heroAltGrenade: "ألواح بروتين Grenade — اشترِ 1 واحصل على 1 مجانًا. علبتان بسعر 125 درهمًا، اختر أي نكهتين",
+    heroAltGrenade: "ألواح بروتين Grenade — اشترِ 1 واحصل على 1 مجانًا. علبتان بسعر 150 درهمًا، اختر أي نكهتين",
     heroAltNewYear: "عام جديد سعيد 2027 — عام جديد، إنجاز جديد. توصيل مجاني للطلبات فوق 149 درهمًا",
     heroAltBestSellers: "الأكثر مبيعًا — الأكثر طلبًا في الإمارات. أصلي 100%، توصيل في نفس اليوم داخل دبي",
     heroAltCoreChamps: "Core Champs — صنع للأبطال. بروتين، زيادة الوزن، تنشيف",
@@ -724,7 +724,7 @@ const ar: Dictionary = {
     fastDeliveryBody: "شحن في نفس اليوم للطلبات قبل الموعد النهائي، مع توصيل لكل الإمارات خلال 1–3 أيام عمل.",
     freeShippingLabel: "شحن مجاني:",
     freeShippingBody: "استمتع بتوصيل مجاني لكل طلب فوق 149 د.إ.",
-    freeDeliveryOfferBody: "توصيل هذا العرض مجاني داخل الإمارات عند طلبه وحده. وعند إضافة منتجات أخرى يكون التوصيل مجانيًا إذا تجاوز إجمالي الطلب 149 د.إ.",
+    freeDeliveryOfferBody: "توصيل هذا العرض مجاني داخل الإمارات.",
     easyReturnsLabel: "إرجاع سهل:",
     easyReturnsBody: "يمكن إرجاع المنتجات غير المفتوحة خلال 7 أيام من التسليم. المنتجات التالفة أو الخاطئة تُستبدل مجانًا.",
     faq: "الأسئلة الشائعة",

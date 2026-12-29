@@ -4,7 +4,7 @@ import type { ProductCardData } from "@/lib/queries/products";
 import Price from "@/components/Price";
 import QuickAddButton from "@/components/QuickAddButton";
 import ProductBadges from "@/components/ProductBadges";
-import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import { FREE_SHIPPING_THRESHOLD, shipsFree } from "@/lib/shipping";
 import { isBuyOneGetOne } from "@/lib/offers";
 
 type Props = {
@@ -99,7 +99,8 @@ export default function ProductCard({ product }: Props) {
           soldOut={!product.availableForSale}
           discountPercent={isOnSale ? discountPercent : 0}
           isNew={product.tags.includes("new") && product.availableForSale}
-          freeDelivery={qualifiesForFreeShipping}
+          // A listing tagged as shipping free has the badge in its photo.
+          freeDelivery={qualifiesForFreeShipping && !shipsFree(product)}
         />
 
         {/* No Quick Add on buy 1 get 1 free: it would add a single box at full

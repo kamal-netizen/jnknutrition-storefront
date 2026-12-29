@@ -37,8 +37,8 @@ export const GRENADE_OFFER = {
    * a new file name.
    */
   hero: {
-    en: "/banners/2026-12/grenade-bogo-en-1920x640.webp",
-    ar: "/banners/2026-12/grenade-bogo-ar-1920x640.webp",
+    en: "/banners/2026-12/grenade-bogo-150-en-1920x640.webp",
+    ar: "/banners/2026-12/grenade-bogo-150-ar-1920x640.webp",
   },
   /** Two of the boxes cut out, for the strip (banner-work/2026-12/grenade/strip.py). */
   stripBoxes: "/banners/2026-12/grenade-strip-boxes.webp",

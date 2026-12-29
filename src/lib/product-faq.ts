@@ -46,7 +46,7 @@ export function productFaq(product: { tags: string[] }): ProductFaqItem[] {
       ? {
           question: item.question,
           answer:
-            "Yes. This offer ships free across the UAE when you order it on its own. If you add other products, delivery is free when the whole order is over AED 149. Below that there is a flat, low delivery fee shown at checkout.",
+            "Yes. This offer ships free across the UAE. Other orders ship free over AED 149, and below that there is a flat, low delivery fee shown at checkout.",
         }
       : item
   );
