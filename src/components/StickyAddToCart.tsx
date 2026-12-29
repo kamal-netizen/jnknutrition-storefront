@@ -6,17 +6,20 @@ import { ShoppingBag, Check, Loader2 } from "lucide-react";
 import type { Product, ProductVariant } from "@/lib/queries/products";
 import { useCartStore } from "@/lib/store/cart";
 import { useDict } from "@/lib/locale-context";
+import { pairLines } from "@/lib/offers";
 import Price from "@/components/Price";
 
 type Props = {
   product: Product;
   selectedVariant: ProductVariant;
+  /** Buy 1 get 1 free only: the second box, added along with the first. */
+  secondBox?: ProductVariant;
   /** The buy-box element — the bar shows once this scrolls out of view. */
   watchRef: RefObject<HTMLElement | null>;
 };
 
-export default function StickyAddToCart({ product, selectedVariant, watchRef }: Props) {
-  const { addLine, isLoading } = useCartStore();
+export default function StickyAddToCart({ product, selectedVariant, secondBox, watchRef }: Props) {
+  const { addLine, addPair, isLoading } = useCartStore();
   const dict = useDict();
   const c = dict.common;
   const [visible, setVisible] = useState(false);
@@ -49,11 +52,15 @@ export default function StickyAddToCart({ product, selectedVariant, watchRef }: 
   }, [visible]);
 
   const image = product.images.edges[0]?.node;
-  const soldOut = !selectedVariant?.availableForSale;
+  const soldOut =
+    !selectedVariant?.availableForSale || secondBox?.availableForSale === false;
 
   async function handleAdd() {
     if (soldOut || isLoading) return;
-    if (!(await addLine(selectedVariant.id, 1))) return;
+    const added = secondBox
+      ? await addPair(pairLines(selectedVariant, secondBox))
+      : await addLine(selectedVariant.id, 1);
+    if (!added) return;
     setJustAdded(true);
     setTimeout(() => setJustAdded(false), 2000);
   }
@@ -83,6 +90,11 @@ export default function StickyAddToCart({ product, selectedVariant, watchRef }: 
             currencyCode={selectedVariant.price.currencyCode}
             className="text-sm font-black text-[#0B0F14] tabular-nums"
           />
+          {secondBox && (
+            <span className="block text-xs leading-tight text-[#55637A]">
+              {dict.product.forTwoBoxes}
+            </span>
+          )}
         </div>
         <button
           onClick={handleAdd}

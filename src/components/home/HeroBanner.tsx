@@ -6,6 +6,7 @@ import Link from "@/components/LocaleLink";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useDict, useLocale } from "@/lib/locale-context";
 import { NEW_YEAR_HERO } from "@/lib/seasonal";
+import { GRENADE_OFFER } from "@/lib/offers";
 
 type Banner = {
   src: string;
@@ -13,6 +14,7 @@ type Banner = {
   srcByLocale?: Record<string, string>;
   /** Alt text from the dictionaries: it repeats the artwork's own words. */
   altKey:
+    | "heroAltGrenade"
     | "heroAltNewYear"
     | "heroAltBestSellers"
     | "heroAltCoreChamps"
@@ -25,8 +27,16 @@ type Banner = {
 // default `src`; the Arabic typeset version is served on /ar via `srcByLocale`.
 // File names carry no spaces: see localSrc() in lib/shopify-image-loader.ts.
 
+/** Leads the carousel while the offer runs (lib/offers.ts). */
+const GRENADE_BANNER: Banner = {
+  src: GRENADE_OFFER.hero.en,
+  srcByLocale: { ar: GRENADE_OFFER.hero.ar },
+  altKey: "heroAltGrenade",
+  href: GRENADE_OFFER.href,
+};
+
 /**
- * Leads the carousel while lib/seasonal.ts says the New Year window is open.
+ * Leads the standing slides while lib/seasonal.ts says the New Year window is open.
  * Links to the whole catalog, best sellers first: the artwork shows protein,
  * creatine and pre-workout, and promises no deal.
  */
@@ -63,12 +73,21 @@ const INTERVAL = 5000;
 type Props = {
   /** Whether the New Year slide shows, decided on the server from the date. */
   newYear?: boolean;
+  /** Whether the Grenade offer slide shows, decided the same way. */
+  grenadeOffer?: boolean;
 };
 
-export default function HeroBanner({ newYear = false }: Props) {
+export default function HeroBanner({
+  newYear = false,
+  grenadeOffer = false,
+}: Props) {
   const t = useDict().home;
   const locale = useLocale();
-  const banners = newYear ? [NEW_YEAR_BANNER, ...BANNERS] : BANNERS;
+  const banners = [
+    ...(grenadeOffer ? [GRENADE_BANNER] : []),
+    ...(newYear ? [NEW_YEAR_BANNER] : []),
+    ...BANNERS,
+  ];
   const count = banners.length;
   const [index, setIndex] = useState(0);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);

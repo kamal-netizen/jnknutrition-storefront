@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "@/components/LocaleLink";
+import { GRENADE_OFFER } from "@/lib/offers";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -51,10 +52,24 @@ type HeaderDict = ReturnType<typeof useDict>["header"];
 
 function buildAnnouncements(
   t: HeaderDict,
-  newYear: boolean
+  newYear: boolean,
+  grenadeOffer: boolean
 ): React.ReactNode[] {
   return [
-    // The New Year line leads the rotation while the window is open
+    // The Grenade offer leads while it runs (lib/offers.ts): the only place
+    // phones see it, since the homepage carousel is desktop only.
+    ...(grenadeOffer
+      ? [
+          <Link
+            key="grenade-offer"
+            href={GRENADE_OFFER.href}
+            className="font-bold text-[#F9D20F] hover:underline underline-offset-4"
+          >
+            {t.grenadeOffer}
+          </Link>,
+        ]
+      : []),
+    // The New Year line comes next while the window is open
     // (lib/seasonal.ts). The count is fixed for a given page, as below.
     ...(newYear
       ? [
@@ -139,10 +154,13 @@ const MOBILE_SECTIONS = [
 export default function Header({
   collections = [],
   newYear = false,
+  grenadeOffer = false,
 }: {
   collections?: Collection[];
   /** The New Year window is open (lib/seasonal.ts, read in the layout): the strip's line and the logo's party hat. */
   newYear?: boolean;
+  /** The Grenade offer runs (lib/offers.ts, read in the layout): the strip's first line. */
+  grenadeOffer?: boolean;
 }) {
   const cartCount = useCartCount();
   const { openCart } = useCartStore();
@@ -154,7 +172,7 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t, newYear);
+  const ANNOUNCEMENTS = buildAnnouncements(t, newYear, grenadeOffer);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {
@@ -179,13 +197,17 @@ export default function Header({
   // Rotate announcement-bar USP messages. Count is fixed (see buildAnnouncements)
   // so the rotation is stable regardless of locale.
   const announcementCount = ANNOUNCEMENTS.length;
+  // Holds still under the pointer or keyboard focus, so a linked line cannot
+  // vanish as someone goes to click it.
+  const [announcementHeld, setAnnouncementHeld] = useState(false);
   useEffect(() => {
+    if (announcementHeld) return;
     const id = setInterval(
       () => setAnnouncement((i) => (i + 1) % announcementCount),
       4000
     );
     return () => clearInterval(id);
-  }, [announcementCount]);
+  }, [announcementCount, announcementHeld]);
 
   // Predictive search with debounce
   useEffect(() => {
@@ -244,6 +266,10 @@ export default function Header({
             key={announcement}
             className="text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] animate-in fade-in duration-500"
             aria-live="polite"
+            onMouseEnter={() => setAnnouncementHeld(true)}
+            onMouseLeave={() => setAnnouncementHeld(false)}
+            onFocus={() => setAnnouncementHeld(true)}
+            onBlur={() => setAnnouncementHeld(false)}
           >
             {ANNOUNCEMENTS[announcement]}
           </span>

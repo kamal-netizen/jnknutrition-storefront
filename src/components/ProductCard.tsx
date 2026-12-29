@@ -5,6 +5,7 @@ import Price from "@/components/Price";
 import QuickAddButton from "@/components/QuickAddButton";
 import ProductBadges from "@/components/ProductBadges";
 import { FREE_SHIPPING_THRESHOLD } from "@/lib/shipping";
+import { isBuyOneGetOne } from "@/lib/offers";
 
 type Props = {
   product: ProductCardData;
@@ -101,26 +102,32 @@ export default function ProductCard({ product }: Props) {
           freeDelivery={qualifiesForFreeShipping}
         />
 
-        {/* Quick Add — desktop: slides up from bottom of image on hover/focus */}
-        <div className="hidden sm:block absolute bottom-0 inset-x-0 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-200 ease-out z-[3]">
-          <QuickAddButton
-            title={product.title}
-            variantId={defaultVariant?.id ?? null}
-            soldOut={!product.availableForSale}
-            price={minPrice}
-          />
-        </div>
+        {/* No Quick Add on buy 1 get 1 free: it would add a single box at full
+            price, so the card opens the product page to pick both. */}
+        {!isBuyOneGetOne(product) && (
+          <>
+            {/* Quick Add — desktop: slides up from bottom of image on hover/focus */}
+            <div className="hidden sm:block absolute bottom-0 inset-x-0 translate-y-full group-hover:translate-y-0 group-focus-within:translate-y-0 transition-transform duration-200 ease-out z-[3]">
+              <QuickAddButton
+                title={product.title}
+                variantId={defaultVariant?.id ?? null}
+                soldOut={!product.availableForSale}
+                price={minPrice}
+              />
+            </div>
 
-        {/* Quick Add — mobile/touch: always-visible compact button */}
-        <div className="sm:hidden absolute bottom-2 right-2 z-[3]">
-          <QuickAddButton
-            title={product.title}
-            variantId={defaultVariant?.id ?? null}
-            soldOut={!product.availableForSale}
-            price={minPrice}
-            variant="icon"
-          />
-        </div>
+            {/* Quick Add — mobile/touch: always-visible compact button */}
+            <div className="sm:hidden absolute bottom-2 right-2 z-[3]">
+              <QuickAddButton
+                title={product.title}
+                variantId={defaultVariant?.id ?? null}
+                soldOut={!product.availableForSale}
+                price={minPrice}
+                variant="icon"
+              />
+            </div>
+          </>
+        )}
       </div>
 
       {/* Details */}

@@ -20,6 +20,7 @@ import AddToCart from "@/components/AddToCart";
 import StickyAddToCart from "@/components/StickyAddToCart";
 import ProductCard from "@/components/ProductCard";
 import type { VariantMedia } from "@/lib/flavours";
+import { isBuyOneGetOne } from "@/lib/offers";
 import { PRODUCT_FAQ } from "@/lib/product-faq";
 
 type Props = {
@@ -38,17 +39,33 @@ export default function ProductDetails({ product, media, recommendations, descri
   const [selectedVariant, setSelectedVariant] = useState<ProductVariant>(
     variants.find((v) => v.availableForSale) ?? variants[0]
   );
+  // Buy 1 get 1 free: the second box copies the first until it is chosen, so
+  // someone who only picks once gets two of what they picked.
+  const isPair = isBuyOneGetOne(product) && variants.length > 1;
+  const [secondBox, setSecondBox] = useState<ProductVariant | null>(null);
+  // The gallery follows whichever box was picked last.
+  const [shownVariant, setShownVariant] = useState(selectedVariant);
   const [activeIndex, setActiveIndex] = useState(0);
   const buyBoxRef = useRef<HTMLDivElement>(null);
 
   function handleVariantChange(variant: ProductVariant) {
     setSelectedVariant(variant);
+    showVariant(variant);
+  }
+
+  function handleSecondBoxChange(variant: ProductVariant) {
+    setSecondBox(variant);
+    showVariant(variant);
+  }
+
+  function showVariant(variant: ProductVariant) {
+    setShownVariant(variant);
     // Each flavour's gallery leads with its own front shot.
     setActiveIndex(0);
   }
 
   const images =
-    (selectedVariant && media[selectedVariant.id]?.images) ??
+    (shownVariant && media[shownVariant.id]?.images) ??
     product.images.edges.map((e) => e.node);
 
   return (
@@ -100,7 +117,13 @@ export default function ProductDetails({ product, media, recommendations, descri
           </h1>
 
           <div ref={buyBoxRef} className="mt-6">
-            <AddToCart product={product} media={media} onVariantChange={handleVariantChange} />
+            <AddToCart
+              product={product}
+              media={media}
+              onVariantChange={handleVariantChange}
+              secondBox={isPair ? secondBox : undefined}
+              onSecondBoxChange={handleSecondBoxChange}
+            />
           </div>
 
           {/* Trust / benefit strip */}
@@ -182,6 +205,7 @@ export default function ProductDetails({ product, media, recommendations, descri
         <StickyAddToCart
           product={product}
           selectedVariant={selectedVariant}
+          secondBox={isPair ? (secondBox ?? selectedVariant) : undefined}
           watchRef={buyBoxRef}
         />
       )}

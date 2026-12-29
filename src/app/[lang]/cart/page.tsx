@@ -55,7 +55,9 @@ export default function CartPage() {
           {/* Line items */}
           <div className="lg:col-span-2 space-y-4">
             {lines.map((line) => {
-              const image = line.merchandise.product.images.edges[0]?.node;
+              const image =
+                line.merchandise.image ??
+                line.merchandise.product.images.edges[0]?.node;
               return (
                 <div
                   key={line.id}

@@ -92,11 +92,13 @@ function CartErrorBridge() {
     const description =
       error === "add"
         ? dict.cart.errorAdd
-        : error === "update"
-          ? dict.cart.errorUpdate
-          : error === "remove"
-            ? dict.cart.errorRemove
-            : null;
+        : error === "stock"
+          ? dict.cart.errorStock
+          : error === "update"
+            ? dict.cart.errorUpdate
+            : error === "remove"
+              ? dict.cart.errorRemove
+              : null;
 
     // "refresh" is deliberately silent: it fires on page load for anyone with a
     // stored cart, and a toast on arrival for a transient network blip would be

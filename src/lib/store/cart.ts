@@ -6,8 +6,9 @@ import { useShallow } from "zustand/react/shallow";
 import type { Cart } from "@/lib/queries/cart";
 import {
   createCart,
-  addCartLine,
+  addCartLines,
   updateCartLine,
+  updateCartLines,
   removeCartLine,
   getCart,
 } from "@/lib/queries/cart";
@@ -20,7 +21,7 @@ import {
  * which is always English and often internal ("Merchandise is out of stock").
  * The component layer maps this code to translated copy via the dictionary.
  */
-export type CartErrorOp = "add" | "update" | "remove" | "refresh";
+export type CartErrorOp = "add" | "stock" | "update" | "remove" | "refresh";
 
 type CartStore = {
   cartId: string | null;
@@ -39,6 +40,11 @@ type CartStore = {
   /** Resolves true when the line was actually added — callers gate their
    *  "Added ✓" state on this, so a failure can't render as a success. */
   addLine: (merchandiseId: string, quantity?: number) => Promise<boolean>;
+  /** Both boxes of a buy 1 get 1 free pair, or neither: one alone would be
+   *  charged at full price with nothing free. */
+  addPair: (
+    lines: { merchandiseId: string; quantity: number }[]
+  ) => Promise<boolean>;
   updateLine: (lineId: string, quantity: number) => Promise<void>;
   removeLine: (lineId: string) => Promise<void>;
   refreshCart: () => Promise<void>;
@@ -65,6 +71,32 @@ async function ensureCart(cartId: string | null): Promise<{
   return { cart: fresh, cartId: fresh.id, isNew: true };
 }
 
+/**
+ * Line updates that take `added` back out of the cart. Counted per flavour, not
+ * per line: the free box splits one flavour over two lines, and an add can land
+ * on a line that was already there.
+ */
+function undoAdd(
+  before: Cart,
+  after: Cart,
+  added: { merchandiseId: string }[]
+): { id: string; quantity: number }[] {
+  const linesOf = (cart: Cart, id: string) =>
+    cart.lines.edges.map((e) => e.node).filter((l) => l.merchandise.id === id);
+  const count = (cart: Cart, id: string) =>
+    linesOf(cart, id).reduce((sum, l) => sum + l.quantity, 0);
+
+  return added.flatMap(({ merchandiseId: id }) => {
+    let extra = count(after, id) - count(before, id);
+    return linesOf(after, id).flatMap((line) => {
+      const take = Math.min(extra, line.quantity);
+      if (take <= 0) return [];
+      extra -= take;
+      return [{ id: line.id, quantity: line.quantity - take }];
+    });
+  });
+}
+
 // ─── Store ───────────────────────────────────────────────────────────────────
 
 export const useCartStore = create<CartStore>()(
@@ -84,13 +116,39 @@ export const useCartStore = create<CartStore>()(
         set({ isLoading: true, error: null });
         try {
           const { cartId } = await ensureCart(get().cartId);
-          const updated = await addCartLine(cartId, merchandiseId, quantity);
+          const { cart: updated } = await addCartLines(cartId, [
+            { merchandiseId, quantity },
+          ]);
           set({ cart: updated, cartId, isOpen: true });
           return true;
         } catch (error) {
           logCartError("add", error);
           // The drawer stays shut on failure — sliding open an unchanged cart
           // reads as success and is how a silent failure gets mistaken for one.
+          set({ error: "add" });
+          return false;
+        } finally {
+          set({ isLoading: false });
+        }
+      },
+
+      addPair: async (lines) => {
+        set({ isLoading: true, error: null });
+        try {
+          const { cart: before, cartId } = await ensureCart(get().cartId);
+          const { cart: updated, short } = await addCartLines(cartId, lines);
+          if (short) {
+            const cart = await updateCartLines(
+              cartId,
+              undoAdd(before, updated, lines)
+            );
+            set({ cart, cartId, error: "stock" });
+            return false;
+          }
+          set({ cart: updated, cartId, isOpen: true });
+          return true;
+        } catch (error) {
+          logCartError("add", error);
           set({ error: "add" });
           return false;
         } finally {

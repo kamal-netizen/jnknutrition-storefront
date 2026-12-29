@@ -9,6 +9,7 @@ import { getProducts } from "@/lib/queries/products";
 import { useCartStore, useCartLines, useCartSubtotal } from "@/lib/store/cart";
 import { freeShippingRemaining, FREE_SHIPPING_CURRENCY } from "@/lib/shipping";
 import { useDict, useLocale } from "@/lib/locale-context";
+import { isBuyOneGetOne } from "@/lib/offers";
 import Price from "@/components/Price";
 
 type Props = {
@@ -55,7 +56,9 @@ export default function CartSuggestions({ className, onNavigate }: Props) {
   const suggestions = useMemo(() => {
     const inCart = new Set(inCartKey ? inCartKey.split(",") : []);
     const available = products.filter(
-      (p) => p.availableForSale && !inCart.has(p.handle)
+      // The add button here takes one box, which misses the free one.
+      (p) =>
+        p.availableForSale && !inCart.has(p.handle) && !isBuyOneGetOne(p)
     );
     if (unlocked) {
       // Free shipping met — show other products in a stable random order.

@@ -14,7 +14,7 @@
  * New Year 2027. Decoration only: no offer or discount goes with it ("no
  * discount", 14 Dec 2026). Gold party lights under the header, a line in the
  * header strip, a party hat on the logo, gold confetti over every page and a
- * hero slide leading the carousel. It took over from the Christmas dressing
+ * hero slide near the front of the carousel. It took over from the Christmas dressing
  * (35dac87), whose snow, Santa hat and gift guide were removed on 28 Dec 2026.
  */
 const NEW_YEAR = {
@@ -29,7 +29,7 @@ const NEW_YEAR = {
 };
 
 /**
- * The hero artwork, 1920 x 640 (3:1), leading the homepage carousel. The
+ * The hero artwork, 1920 x 640 (3:1), for the homepage carousel. The
  * Arabic file carries its own Arabic text. Composited: a ChatGPT gym plate with
  * fireworks in the window, with the real Shopify packshots (in-stock flavours)
  * and the type set in code (banner-work/2026-12/hero2/build_ny.py).
@@ -67,7 +67,7 @@ export const PARTY_HAT = "/seasonal/new-year-2027/party-hat.webp";
  * "Now", unless `SEASONAL_DATE` (YYYY-MM-DD) pins a day for review: midday
  * Gulf time on that date. Read on the server only. Unset everywhere by default.
  */
-function seasonalNow(): number {
+export function seasonalNow(): number {
   const pinned = process.env.SEASONAL_DATE;
   if (pinned && /^\d{4}-\d{2}-\d{2}$/.test(pinned)) {
     return Date.parse(`${pinned}T12:00:00+04:00`);

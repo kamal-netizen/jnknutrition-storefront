@@ -17,6 +17,7 @@ import Toaster from "@/components/Toaster";
 import NewYearLights from "@/components/NewYearLights";
 import Confetti from "@/components/Confetti";
 import { isNewYearLive } from "@/lib/seasonal";
+import { isGrenadeOfferLive } from "@/lib/offers";
 
 const geistSans = Geist({
   variable: "--font-sans",
@@ -289,7 +290,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteJsonLd) }}
         />
         <LocaleProvider code={locale.code} dict={dict}>
-          <Header collections={collections} newYear={newYear} />
+          <Header collections={collections} newYear={newYear} grenadeOffer={isGrenadeOfferLive()} />
           {/* Gold lights under the header — date-gated in lib/seasonal.ts. */}
           {newYear && <NewYearLights />}
           {/* Confetti over every page, same window. After the header in the

@@ -64,7 +64,9 @@ export default function CartDrawer() {
             <ul className="space-y-5">
               {lines.map((line) => {
                 const image =
-                  line.merchandise.product.images.edges[0]?.node ?? null;
+                  line.merchandise.image ??
+                  line.merchandise.product.images.edges[0]?.node ??
+                  null;
                 return (
                   <li
                     key={line.id}

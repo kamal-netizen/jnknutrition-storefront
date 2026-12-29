@@ -42,6 +42,8 @@ const en = {
   header: {
     // Shown only while the New Year window is open (lib/seasonal.ts).
     newYear: "Happy New Year 2027 · start the year strong",
+    // Shown while the offer runs (lib/offers.ts).
+    grenadeOffer: "Grenade bars: buy 1 get 1 free",
     freeShipping: "Free shipping on orders over",
     sameDayDelivery: "Same-day delivery",
     inDubai: "in Dubai",
@@ -66,6 +68,7 @@ const en = {
     heroTitle: "Supplement Store in Dubai & UAE",
     heroBody:
       "JNK Nutrition is the UAE's official distributor of 100% genuine sports supplements — whey protein, pre-workout, creatine and more, with fast UAE-wide delivery and cash on delivery.",
+    heroAltGrenade: "Grenade Protein Bar — buy 1 get 1 free. 2 boxes of 12 for AED 125, mix any two flavours",
     heroAltNewYear: "Happy New Year 2027 — new year, new PR. Free delivery over AED 149",
     heroAltBestSellers: "Best sellers — what the UAE is training on. 100% genuine, same-day delivery in Dubai",
     heroAltCoreChamps: "Core Champs — built for champs. Protein, mass and shred",
@@ -303,6 +306,10 @@ const en = {
     faq: "Frequently Asked Questions",
     youMightAlsoLike: "You Might Also Like",
     options: "Options",
+    box: "Box",
+    free: "Free",
+    forTwoBoxes: "for 2 boxes",
+    addTwoBoxes: "Add 2 boxes to cart",
     quantity: "Quantity",
     save: "Save",
     adding: "Adding...",
@@ -333,6 +340,7 @@ const en = {
     addAmountForFree: "for FREE shipping",
     add: "Add",
     errorAdd: "We couldn't add that to your cart. Please try again.",
+    errorStock: "There aren't enough boxes left for that pair. Please pick another flavour.",
     errorUpdate: "We couldn't update that quantity. Please try again.",
     errorRemove: "We couldn't remove that item. Please try again.",
     errorTitle: "Something went wrong",
@@ -451,6 +459,7 @@ const ar: Dictionary = {
   },
   header: {
     newYear: "عام جديد سعيد 2027 · ابدأ العام بقوة",
+    grenadeOffer: "ألواح Grenade: اشترِ 1 واحصل على 1 مجانًا",
     freeShipping: "شحن مجاني للطلبات التي تزيد عن",
     sameDayDelivery: "توصيل في نفس اليوم",
     inDubai: "داخل دبي",
@@ -475,6 +484,7 @@ const ar: Dictionary = {
     heroTitle: "متجر مكملات غذائية في دبي والإمارات",
     heroBody:
       "JNK Nutrition هو الموزّع الرسمي في الإمارات للمكملات الرياضية الأصلية 100% — واي بروتين، ما قبل التمرين، كرياتين والمزيد، مع توصيل سريع لكل الإمارات والدفع عند الاستلام.",
+    heroAltGrenade: "ألواح بروتين Grenade — اشترِ 1 واحصل على 1 مجانًا. علبتان بسعر 125 درهمًا، اختر أي نكهتين",
     heroAltNewYear: "عام جديد سعيد 2027 — عام جديد، إنجاز جديد. توصيل مجاني للطلبات فوق 149 درهمًا",
     heroAltBestSellers: "الأكثر مبيعًا — الأكثر طلبًا في الإمارات. أصلي 100%، توصيل في نفس اليوم داخل دبي",
     heroAltCoreChamps: "Core Champs — صنع للأبطال. بروتين، زيادة الوزن، تنشيف",
@@ -708,6 +718,10 @@ const ar: Dictionary = {
     faq: "الأسئلة الشائعة",
     youMightAlsoLike: "قد يعجبك أيضًا",
     options: "الخيارات",
+    box: "العلبة",
+    free: "مجانًا",
+    forTwoBoxes: "لعلبتين",
+    addTwoBoxes: "أضف العلبتين إلى السلة",
     quantity: "الكمية",
     save: "وفّر",
     adding: "جارٍ الإضافة...",
@@ -738,6 +752,7 @@ const ar: Dictionary = {
     addAmountForFree: "للشحن المجاني",
     add: "أضف",
     errorAdd: "تعذّرت إضافة المنتج إلى السلة. حاول مرة أخرى.",
+    errorStock: "لم يتبقَّ عدد كافٍ من العلب لهذا الاختيار. يُرجى اختيار نكهة أخرى.",
     errorUpdate: "تعذّر تحديث الكمية. حاول مرة أخرى.",
     errorRemove: "تعذّرت إزالة المنتج. حاول مرة أخرى.",
     errorTitle: "حدث خطأ ما",

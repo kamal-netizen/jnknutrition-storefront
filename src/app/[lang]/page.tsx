@@ -17,6 +17,7 @@ import ShelfSection, { type ShelfScene } from "@/components/home/ShelfSection";
 import UAEFlagBanner from "@/components/home/UAEFlagBanner";
 import DealsBanner from "@/components/home/DealsBanner";
 import { isNewYearLive } from "@/lib/seasonal";
+import { isGrenadeOfferLive } from "@/lib/offers";
 import { notAdHidden } from "@/lib/ad-landing";
 import type { Metadata } from "next";
 import { SITE_NAME, SITE_TAGLINE, SITE_DESCRIPTION, DEFAULT_KEYWORDS } from "@/lib/seo";
@@ -171,10 +172,10 @@ export default async function Home({ params }: PageProps) {
           mobile CLS 0.798). */}
 
       {/* Hero — carousel on desktop, hidden on mobile (category grid takes over).
-          The New Year slide leads it while its window is open, on both
-          locales: it has its own Arabic artwork. */}
+          The Grenade offer slide leads it while the offer runs, then the New
+          Year slide while its window is open; both have Arabic artwork. */}
       <div className="hidden md:block md:-order-1">
-        <HeroBanner newYear={newYear} />
+        <HeroBanner newYear={newYear} grenadeOffer={isGrenadeOfferLive()} />
       </div>
 
       {/* ─── Shop your goal ───────────────────────────────────── */}

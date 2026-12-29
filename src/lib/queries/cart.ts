@@ -49,6 +49,8 @@ export type CartLineMerchandise = {
   price: MoneyV2;
   compareAtPrice: MoneyV2 | null;
   selectedOptions: { name: string; value: string }[];
+  /** The chosen flavour's own picture. */
+  image: CartLineImage | null;
   product: {
     id: string;
     title: string;
@@ -112,6 +114,7 @@ const CART_FRAGMENT = `
               price { amount currencyCode }
               compareAtPrice { amount currencyCode }
               selectedOptions { name value }
+              image { url altText width height }
               product {
                 id title handle
                 images(first: 1) { edges { node { url altText width height } } }
@@ -142,6 +145,7 @@ const CART_LINES_ADD = `
     cartLinesAdd(cartId: $cartId, lines: $lines) {
       cart { ...CartFragment }
       userErrors { field message }
+      warnings { code }
     }
   }
 `;
@@ -185,33 +189,54 @@ export async function createCart(): Promise<Cart> {
   return rewriteCheckoutUrl(data.cartCreate.cart);
 }
 
-export async function addCartLine(
+/**
+ * `short` is true when stock ran out part-way. Shopify does not treat that as
+ * an error: it adds what it can and says so only in `warnings`.
+ */
+export async function addCartLines(
   cartId: string,
-  merchandiseId: string,
-  quantity: number
-): Promise<Cart> {
+  lines: { merchandiseId: string; quantity: number }[]
+): Promise<{ cart: Cart; short: boolean }> {
   const data = await storefrontFetch<{
-    cartLinesAdd: { cart: Cart; userErrors: CartUserError[] };
+    cartLinesAdd: {
+      cart: Cart;
+      userErrors: CartUserError[];
+      warnings: { code: string }[];
+    };
   }>(CART_LINES_ADD, {
     cartId,
-    lines: [{ merchandiseId, quantity }],
+    lines,
   });
   if (data.cartLinesAdd.userErrors.length > 0) {
     throw new Error(data.cartLinesAdd.userErrors[0].message);
   }
-  return rewriteCheckoutUrl(data.cartLinesAdd.cart);
+  return {
+    cart: rewriteCheckoutUrl(data.cartLinesAdd.cart),
+    short: data.cartLinesAdd.warnings.some(
+      (w) =>
+        w.code === "MERCHANDISE_NOT_ENOUGH_STOCK" ||
+        w.code === "MERCHANDISE_OUT_OF_STOCK"
+    ),
+  };
 }
 
-export async function updateCartLine(
+export function updateCartLine(
   cartId: string,
   lineId: string,
   quantity: number
+): Promise<Cart> {
+  return updateCartLines(cartId, [{ id: lineId, quantity }]);
+}
+
+export async function updateCartLines(
+  cartId: string,
+  lines: { id: string; quantity: number }[]
 ): Promise<Cart> {
   const data = await storefrontFetch<{
     cartLinesUpdate: { cart: Cart; userErrors: CartUserError[] };
   }>(CART_LINES_UPDATE, {
     cartId,
-    lines: [{ id: lineId, quantity }],
+    lines,
   });
   if (data.cartLinesUpdate.userErrors.length > 0) {
     throw new Error(data.cartLinesUpdate.userErrors[0].message);
