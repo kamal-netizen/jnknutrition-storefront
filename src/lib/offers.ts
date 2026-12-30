@@ -5,7 +5,8 @@ import { seasonalNow } from "@/lib/seasonal";
  * Shopify product tag that turns the product page's flavour choice into two:
  * Box 1 and the free Box 2, added to the cart together.
  *
- * The tag only changes the page. The free box itself comes from the automatic
+ * The tag also tells the cart to say coupons are refused and to hold checkout on an odd
+ * number of boxes (isBoxMissing). The free box itself comes from the automatic
  * "Buy X get Y" discount in Shopify, so the two go on and come off together:
  * the tag without the discount would charge for both boxes.
  */
@@ -13,6 +14,23 @@ const BUY_ONE_GET_ONE_TAG = "BUY 1 GET 1";
 
 export function isBuyOneGetOne(product: { tags: string[] }): boolean {
   return product.tags.includes(BUY_ONE_GET_ONE_TAG);
+}
+
+/**
+ * True while the cart holds a box without its free partner. Checkout waits for
+ * it: Shopify refuses coupons beside the "Buy X get Y" discount, but that
+ * discount needs a pair, so a single box would let a coupon through (and cost
+ * as much as two). On a big order a coupon worth more than the free box still
+ * wins, and then both boxes are charged. Only our own buttons wait: other sales
+ * channels, such as the mobile app, can still sell one box.
+ */
+export function isBoxMissing(
+  lines: { quantity: number; merchandise: { product: { tags: string[] } } }[]
+): boolean {
+  const boxes = lines
+    .filter((l) => isBuyOneGetOne(l.merchandise.product))
+    .reduce((sum, l) => sum + l.quantity, 0);
+  return boxes % 2 === 1;
 }
 
 /**

@@ -8,6 +8,7 @@ import {
   BadgeCheck,
   RotateCcw,
   ChevronRight,
+  TicketX,
 } from "lucide-react";
 import type {
   Product,
@@ -158,6 +159,13 @@ export default function ProductDetails({ product, media, recommendations, descri
               </span>
             )}
           </div>
+
+          {isPair && (
+            <div className="mt-3 flex items-center gap-2 text-sm">
+              <TicketX className="w-4 h-4 text-[#F9D20F] shrink-0" aria-hidden="true" />
+              <span className="font-bold text-[#0B0F14]">{t.noCouponsOffer}</span>
+            </div>
+          )}
 
           <div className="mt-10 divide-y divide-[#E2E8F0] border-y border-[#E2E8F0]">
             {descriptionHtml && (

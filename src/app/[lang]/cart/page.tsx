@@ -15,13 +15,16 @@ import { useDict } from "@/lib/locale-context";
 import { Button } from "@/components/ui/button";
 import Price from "@/components/Price";
 import FreeShippingBar from "@/components/FreeShippingBar";
+import CartOfferNote from "@/components/CartOfferNote";
 import CartSuggestions from "@/components/CartSuggestions";
+import { isBoxMissing } from "@/lib/offers";
 
 export default function CartPage() {
   const { updateLine, removeLine, refreshCart, isLoading } = useCartStore();
   const lines = useCartLines();
   const total = useCartTotal();
   const checkoutUrl = useCheckoutUrl();
+  const boxMissing = isBoxMissing(lines);
   const savings = useCartSavings();
   const dict = useDict();
   const ct = dict.cart;
@@ -166,10 +169,12 @@ export default function CartPage() {
                 {ct.shippingNote}
               </p>
               <FreeShippingBar className="rounded-md border border-[#E2E8F0] bg-white p-3" />
+              <CartOfferNote className="rounded-md border border-[#E2E8F0] bg-white p-3" />
+              {/* A real button while held: `disabled:` styles do not match a link. */}
               <Button
-                render={<a href={checkoutUrl ?? "#"} />}
-                nativeButton={false}
-                disabled={!checkoutUrl || isLoading}
+                render={boxMissing ? undefined : <a href={checkoutUrl ?? "#"} />}
+                nativeButton={boxMissing}
+                disabled={!checkoutUrl || isLoading || boxMissing}
                 className="w-full h-12 bg-[#F9D20F] text-[#0B0F14] font-bold hover:bg-[#E7BF00] uppercase tracking-wide"
               >
                 {isLoading ? (

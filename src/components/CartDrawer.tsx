@@ -10,12 +10,15 @@ import { Button } from "@/components/ui/button";
 import Price from "@/components/Price";
 import FreeShippingBar from "@/components/FreeShippingBar";
 import CartSuggestions from "@/components/CartSuggestions";
+import CartOfferNote from "@/components/CartOfferNote";
+import { isBoxMissing } from "@/lib/offers";
 
 export default function CartDrawer() {
   const { isOpen, closeCart, updateLine, removeLine, isLoading } = useCartStore();
   const lines = useCartLines();
   const total = useCartTotal();
   const checkoutUrl = useCheckoutUrl();
+  const boxMissing = isBoxMissing(lines);
   const savings = useCartSavings();
   const dict = useDict();
   const ct = dict.cart;
@@ -187,10 +190,12 @@ export default function CartDrawer() {
             <p className="text-xs text-[#55637A]">
               {ct.shippingNote}
             </p>
+            <CartOfferNote className="rounded-lg border border-[#E2E8F0] bg-[#FAFBFC] p-3" />
+            {/* A real button while held: `disabled:` styles do not match a link. */}
             <Button
-              render={<a href={checkoutUrl ?? "#"} />}
-              nativeButton={false}
-              disabled={!checkoutUrl || isLoading}
+              render={boxMissing ? undefined : <a href={checkoutUrl ?? "#"} />}
+              nativeButton={boxMissing}
+              disabled={!checkoutUrl || isLoading || boxMissing}
               className="w-full h-13 bg-[#F9D20F] text-[#0B0F14] text-sm font-bold hover:bg-[#E7BF00] uppercase tracking-wide shadow-card"
             >
               {isLoading ? (
