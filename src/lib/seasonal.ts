@@ -76,6 +76,29 @@ export function seasonalNow(): number {
   return Date.now();
 }
 
+/**
+ * No same-day delivery on 1 January 2027: a New Year wish and the notice, in
+ * the navy bar above the header (Header.tsx). While it runs the bar carries
+ * nothing else, and it shows under an offer strip too, which otherwise takes
+ * the bar down (lib/offers.ts). The words name the day (`newYearWish` and
+ * `noSameDay` in the dictionaries), so another day needs new words.
+ */
+const NO_SAME_DAY = {
+  /** Manual kill switch. */
+  enabled: true,
+  // Through Friday 1 January, Gulf time. Exclusive.
+  end: Date.parse("2027-01-02T00:00:00+04:00"),
+};
+
+/**
+ * Whether the no-same-day notice shows. The header asks again in the browser,
+ * so a page generated before the end, the fully static cart included, drops
+ * the notice on time without a deploy.
+ */
+export function isNoSameDayLive(now = seasonalNow()): boolean {
+  return NO_SAME_DAY.enabled && now < NO_SAME_DAY.end;
+}
+
 /** Whether the New Year decoration shows for `localeCode`. */
 export function isNewYearLive(localeCode: string, now = seasonalNow()): boolean {
   return (

@@ -16,7 +16,7 @@ import WhatsAppButton from "@/components/WhatsAppButton";
 import Toaster from "@/components/Toaster";
 import NewYearLights from "@/components/NewYearLights";
 import Confetti from "@/components/Confetti";
-import { isNewYearLive } from "@/lib/seasonal";
+import { isNewYearLive, isNoSameDayLive } from "@/lib/seasonal";
 import { isGrenadeOfferLive } from "@/lib/offers";
 import OfferStrip from "@/components/OfferStrip";
 
@@ -293,9 +293,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         />
         <LocaleProvider code={locale.code} dict={dict}>
           {/* Grenade buy 1 get 1 free, date-gated in lib/offers.ts. It has the top
-              of the page to itself: the navy announcement bar is down meanwhile. */}
+              of the page to itself: the navy announcement bar is down meanwhile,
+              unless it has to say there is no same-day delivery (lib/seasonal.ts). */}
           {offerLive && <OfferStrip />}
-          <Header collections={collections} newYear={newYear} announcementBar={!offerLive} />
+          <Header collections={collections} newYear={newYear} announcementBar={!offerLive} noSameDay={isNoSameDayLive()} />
           {/* Gold lights under the header — date-gated in lib/seasonal.ts. */}
           {newYear && <NewYearLights />}
           {/* Confetti over every page, same window. After the header in the

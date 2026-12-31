@@ -48,6 +48,10 @@ const en = {
   header: {
     // Shown only while the New Year window is open (lib/seasonal.ts).
     newYear: "Happy New Year 2027 · start the year strong",
+    // The bar's only line while there is no same-day delivery (lib/seasonal.ts).
+    // \u00a0 keeps the date on one line on small phones.
+    newYearWish: "Happy New Year 2027",
+    noSameDay: "No same-day delivery on 1\u00a0January due to New Year",
     freeShipping: "Free shipping on orders over",
     sameDayDelivery: "Same-day delivery",
     inDubai: "in Dubai",
@@ -474,6 +478,8 @@ const ar: Dictionary = {
   },
   header: {
     newYear: "عام جديد سعيد 2027 · ابدأ العام بقوة",
+    newYearWish: "عام جديد سعيد 2027",
+    noSameDay: "التوصيل في نفس اليوم غير متاح في 1\u00a0يناير بمناسبة رأس السنة",
     freeShipping: "شحن مجاني للطلبات التي تزيد عن",
     sameDayDelivery: "توصيل في نفس اليوم",
     inDubai: "داخل دبي",
