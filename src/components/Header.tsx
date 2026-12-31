@@ -21,7 +21,7 @@ import {
   Loader2,
   ArrowRight,
 } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useState, useRef, useEffect, useSyncExternalStore } from "react";
 import { useCartStore, useCartCount } from "@/lib/store/cart";
 import { useUIStore } from "@/lib/store/ui";
 import { predictiveSearch } from "@/lib/queries/search";
@@ -41,7 +41,7 @@ import {
   collectionHref,
 } from "@/lib/nav";
 import type { Collection } from "@/lib/queries/collections";
-import { PARTY_HAT } from "@/lib/seasonal";
+import { PARTY_HAT, isNoSameDayLive } from "@/lib/seasonal";
 
 const APP_STORE_URL = "https://apps.apple.com/us/app/jnk-nutrition/id6743687638";
 const PLAY_STORE_URL =
@@ -49,10 +49,30 @@ const PLAY_STORE_URL =
 
 type HeaderDict = ReturnType<typeof useDict>["header"];
 
+/** The clock is read as the header renders; nothing to subscribe to. */
+const noSubscription = () => () => {};
+
 function buildAnnouncements(
   t: HeaderDict,
-  newYear: boolean
+  newYear: boolean,
+  noSameDay: boolean
 ): React.ReactNode[] {
+  // On its own, so it is always on screen and never next to the same-day line
+  // below. Two lines, set tighter to fit a phone; one line from `lg` up.
+  if (noSameDay) {
+    return [
+      <span
+        key="no-same-day"
+        className="flex flex-col items-center text-center text-balance tracking-wide sm:tracking-[0.15em] lg:flex-row lg:gap-2"
+      >
+        <span className="font-bold text-[#F9D20F]">{t.newYearWish}</span>
+        <span className="hidden lg:inline" aria-hidden="true">
+          ·
+        </span>
+        <span className="font-bold text-white">{t.noSameDay}</span>
+      </span>,
+    ];
+  }
   return [
     // The New Year line leads the rotation while the window is open
     // (lib/seasonal.ts). The count is fixed for a given page, as below.
@@ -140,12 +160,15 @@ export default function Header({
   collections = [],
   newYear = false,
   announcementBar = true,
+  noSameDay = false,
 }: {
   collections?: Collection[];
   /** The New Year window is open (lib/seasonal.ts, read in the layout): the strip's line and the logo's party hat. */
   newYear?: boolean;
   /** The navy bar of rotating lines above the header. Off while an offer strip has that place (layout). */
   announcementBar?: boolean;
+  /** No same-day delivery (lib/seasonal.ts, read in the layout): the bar shows, with the notice alone. */
+  noSameDay?: boolean;
 }) {
   const cartCount = useCartCount();
   const { openCart } = useCartStore();
@@ -157,7 +180,13 @@ export default function Header({
   const c = dict.common;
   const localize = useLocalizePath();
   const navLabel = useNavLabel();
-  const ANNOUNCEMENTS = buildAnnouncements(t, newYear);
+  const noSameDayShown = useSyncExternalStore(
+    noSubscription,
+    () => noSameDay && isNoSameDayLive(Date.now()),
+    () => noSameDay
+  );
+  const barShown = announcementBar || noSameDayShown;
+  const ANNOUNCEMENTS = buildAnnouncements(t, newYear, noSameDayShown);
   // Mobile drawer section labels are keyed by their (stable, English) const
   // value; translate only the display text.
   const sectionLabel: Record<string, string> = {
@@ -183,13 +212,13 @@ export default function Header({
   // so the rotation is stable regardless of locale.
   const announcementCount = ANNOUNCEMENTS.length;
   useEffect(() => {
-    if (!announcementBar) return;
+    if (!barShown || announcementCount < 2) return;
     const id = setInterval(
       () => setAnnouncement((i) => (i + 1) % announcementCount),
       4000
     );
     return () => clearInterval(id);
-  }, [announcementBar, announcementCount]);
+  }, [barShown, announcementCount]);
 
   // Predictive search with debounce
   useEffect(() => {
@@ -242,9 +271,13 @@ export default function Header({
   return (
     <>
       {/* Announcement bar */}
-      {announcementBar && (
+      {barShown && (
         <div className="bg-[#082D4C] border-b border-[#0D3E66]">
-          <div className="max-w-7xl mx-auto px-4 h-9 flex items-center justify-center gap-2">
+          <div
+            className={`max-w-7xl mx-auto px-4 flex items-center justify-center gap-2 ${
+              noSameDayShown ? "min-h-9 py-1" : "h-9"
+            }`}
+          >
             <span
               key={announcement}
               className="text-[11px] sm:text-xs uppercase tracking-[0.15em] text-[#C7D0DA] animate-in fade-in duration-500"
